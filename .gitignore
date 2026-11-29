@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+项目计划书.md
+docs/superpowers/
+scripts/_write_*.py
+assets/
+*.gif

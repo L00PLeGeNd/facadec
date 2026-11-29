@@ -1,0 +1,524 @@
+{
+  "servers": [
+    {
+      "id": "filesystem",
+      "transport": "stdio",
+      "description": "Local file and workspace operations.",
+      "command": "node",
+      "args": ["./mock-servers/filesystem.js"],
+      "mockTools": [
+        {
+          "name": "read_file",
+          "description": "Read a file from the workspace by path.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": { "type": "string" }
+            },
+            "required": ["path"]
+          }
+        },
+        {
+          "name": "write_file",
+          "description": "Write text content into a workspace file.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": { "type": "string" },
+              "content": { "type": "string" }
+            },
+            "required": ["path", "content"]
+          }
+        },
+        {
+          "name": "list_dir",
+          "description": "List files and folders inside a directory.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": { "type": "string" }
+            },
+            "required": ["path"]
+          }
+        },
+        {
+          "name": "search_files",
+          "description": "Search for files by name glob in the workspace.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "pattern": { "type": "string" }
+            },
+            "required": ["pattern"]
+          }
+        },
+        {
+          "name": "stat_file",
+          "description": "Get size and modified time for a file.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": { "type": "string" }
+            },
+            "required": ["path"]
+          }
+        },
+        {
+          "name": "delete_file",
+          "description": "Delete a file from the workspace.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": { "type": "string" }
+            },
+            "required": ["path"]
+          }
+        },
+        {
+          "name": "move_file",
+          "description": "Move or rename a file in the workspace.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" }
+            },
+            "required": ["from", "to"]
+          }
+        },
+        {
+          "name": "create_dir",
+          "description": "Create a new directory in the workspace.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": { "type": "string" }
+            },
+            "required": ["path"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "transport": "http",
+      "description": "GitHub repository, issue, and pull request tools.",
+      "url": "https://example.com/mcp/github",
+      "mockTools": [
+        {
+          "name": "search_issues",
+          "description": "Search GitHub issues with keywords and filters.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": { "type": "string" }
+            },
+            "required": ["query"]
+          }
+        },
+        {
+          "name": "get_issue",
+          "description": "Read a GitHub issue by number.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "number": { "type": "integer" }
+            },
+            "required": ["number"]
+          }
+        },
+        {
+          "name": "create_issue",
+          "description": "Create a new GitHub issue with title and body.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "body": { "type": "string" }
+            },
+            "required": ["title", "body"]
+          }
+        },
+        {
+          "name": "get_pull_request",
+          "description": "Read a pull request by number.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "number": { "type": "integer" }
+            },
+            "required": ["number"]
+          }
+        },
+        {
+          "name": "list_pull_requests",
+          "description": "List open pull requests in a repository.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "state": { "type": "string" }
+            }
+          }
+        },
+        {
+          "name": "search_code",
+          "description": "Search repository code with a query string.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": { "type": "string" }
+            },
+            "required": ["query"]
+          }
+        },
+        {
+          "name": "get_repo",
+          "description": "Get repository metadata by owner and name.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "owner": { "type": "string" },
+              "repo": { "type": "string" }
+            },
+            "required": ["owner", "repo"]
+          }
+        },
+        {
+          "name": "list_commits",
+          "description": "List recent commits for a branch.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "branch": { "type": "string" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "browser",
+      "transport": "stdio",
+      "description": "Browser automation for pages, clicks, and extraction.",
+      "command": "node",
+      "args": ["./mock-servers/browser.js"],
+      "mockTools": [
+        {
+          "name": "navigate",
+          "description": "Open a URL in the browser.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "url": { "type": "string" }
+            },
+            "required": ["url"]
+          }
+        },
+        {
+          "name": "click",
+          "description": "Click an element by CSS selector.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "selector": { "type": "string" }
+            },
+            "required": ["selector"]
+          }
+        },
+        {
+          "name": "type_text",
+          "description": "Type text into an input field.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "selector": { "type": "string" },
+              "text": { "type": "string" }
+            },
+            "required": ["selector", "text"]
+          }
+        },
+        {
+          "name": "extract_text",
+          "description": "Extract visible text from a page region.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "selector": { "type": "string" }
+            },
+            "required": ["selector"]
+          }
+        },
+        {
+          "name": "screenshot",
+          "description": "Capture a screenshot of the current page.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": { "type": "string" }
+            }
+          }
+        },
+        {
+          "name": "wait_for",
+          "description": "Wait until a selector becomes visible.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "selector": { "type": "string" }
+            },
+            "required": ["selector"]
+          }
+        },
+        {
+          "name": "get_url",
+          "description": "Return the current browser page URL.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "scroll",
+          "description": "Scroll the page by a vertical offset.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "pixels": { "type": "integer" }
+            },
+            "required": ["pixels"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "slack",
+      "transport": "http",
+      "description": "Slack messaging and channel tools.",
+      "url": "https://example.com/mcp/slack",
+      "mockTools": [
+        {
+          "name": "send_message",
+          "description": "Send a message to a Slack channel.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "channel": { "type": "string" },
+              "text": { "type": "string" }
+            },
+            "required": ["channel", "text"]
+          }
+        },
+        {
+          "name": "list_channels",
+          "description": "List available Slack channels.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "search_messages",
+          "description": "Search Slack messages with a query.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": { "type": "string" }
+            },
+            "required": ["query"]
+          }
+        },
+        {
+          "name": "get_user",
+          "description": "Get Slack user profile by id.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "userId": { "type": "string" }
+            },
+            "required": ["userId"]
+          }
+        },
+        {
+          "name": "upload_file",
+          "description": "Upload a file to a Slack channel.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "channel": { "type": "string" },
+              "path": { "type": "string" }
+            },
+            "required": ["channel", "path"]
+          }
+        },
+        {
+          "name": "add_reaction",
+          "description": "Add an emoji reaction to a Slack message.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "channel": { "type": "string" },
+              "timestamp": { "type": "string" },
+              "emoji": { "type": "string" }
+            },
+            "required": ["channel", "timestamp", "emoji"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "transport": "http",
+      "description": "Calendar scheduling and event tools.",
+      "url": "https://example.com/mcp/calendar",
+      "mockTools": [
+        {
+          "name": "list_events",
+          "description": "List upcoming calendar events.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" }
+            }
+          }
+        },
+        {
+          "name": "create_event",
+          "description": "Create a calendar event with title and time range.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "start": { "type": "string" },
+              "end": { "type": "string" }
+            },
+            "required": ["title", "start", "end"]
+          }
+        },
+        {
+          "name": "update_event",
+          "description": "Update an existing calendar event.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "eventId": { "type": "string" },
+              "title": { "type": "string" }
+            },
+            "required": ["eventId"]
+          }
+        },
+        {
+          "name": "delete_event",
+          "description": "Delete a calendar event by id.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "eventId": { "type": "string" }
+            },
+            "required": ["eventId"]
+          }
+        },
+        {
+          "name": "find_free_slot",
+          "description": "Find the next free meeting slot for attendees.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "attendees": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "durationMinutes": { "type": "integer" }
+            },
+            "required": ["attendees", "durationMinutes"]
+          }
+        },
+        {
+          "name": "get_event",
+          "description": "Get calendar event details by id.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "eventId": { "type": "string" }
+            },
+            "required": ["eventId"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "transport": "stdio",
+      "description": "Document search and knowledge base tools.",
+      "command": "node",
+      "args": ["./mock-servers/docs.js"],
+      "mockTools": [
+        {
+          "name": "search_docs",
+          "description": "Search product documentation with a query.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": { "type": "string" }
+            },
+            "required": ["query"]
+          }
+        },
+        {
+          "name": "get_doc",
+          "description": "Fetch a documentation page by id.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "docId": { "type": "string" }
+            },
+            "required": ["docId"]
+          }
+        },
+        {
+          "name": "summarize_doc",
+          "description": "Summarize a documentation page.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "docId": { "type": "string" }
+            },
+            "required": ["docId"]
+          }
+        },
+        {
+          "name": "list_sections",
+          "description": "List sections inside a documentation page.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "docId": { "type": "string" }
+            },
+            "required": ["docId"]
+          }
+        },
+        {
+          "name": "find_api_reference",
+          "description": "Find API reference pages for a symbol or endpoint.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "symbol": { "type": "string" }
+            },
+            "required": ["symbol"]
+          }
+        },
+        {
+          "name": "search_changelog",
+          "description": "Search product changelog entries.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": { "type": "string" }
+            },
+            "required": ["query"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "servers": [
+    {
+      "id": "echo",
+      "transport": "stdio",
+      "description": "Tiny upstream MCP server used to demo live tool collection.",
+      "command": "npx",
+      "args": ["tsx", "examples/upstream/echo-mcp.ts"]
+    }
+  ]
+}

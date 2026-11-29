@@ -1,0 +1,42 @@
+[
+  {
+    "id": "read-project-readme",
+    "query": "Find and read the repository README file.",
+    "expectedToolNames": ["read_file", "filesystem.read"]
+  },
+  {
+    "id": "search-open-issues",
+    "query": "Find open issues mentioning MCP context window problems.",
+    "expectedToolNames": ["search_issues", "github.search"]
+  },
+  {
+    "id": "list-source-files",
+    "query": "List the TypeScript files in the src directory.",
+    "expectedToolNames": ["list_dir", "filesystem.list"]
+  },
+  {
+    "id": "open-docs-page",
+    "query": "Search product documentation for progressive tool discovery.",
+    "expectedToolNames": ["search_docs", "docs.search"]
+  },
+  {
+    "id": "browser-open-page",
+    "query": "Open the GitHub issues page in the browser.",
+    "expectedToolNames": ["navigate", "browser.navigate"]
+  },
+  {
+    "id": "slack-notify",
+    "query": "Send a Slack message about the benchmark results.",
+    "expectedToolNames": ["send_message", "slack.send"]
+  },
+  {
+    "id": "schedule-meeting",
+    "query": "Create a calendar event for the project review meeting.",
+    "expectedToolNames": ["create_event", "calendar.create"]
+  },
+  {
+    "id": "find-api-docs",
+    "query": "Find API reference pages for the compileCatalog symbol.",
+    "expectedToolNames": ["find_api_reference", "docs.find"]
+  }
+]

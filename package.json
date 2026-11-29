@@ -1,0 +1,64 @@
+{
+  "name": "toolc",
+  "version": "0.1.0",
+  "description": "Compile fat MCP tool catalogs into search_tools, describe_tool, and call_tool.",
+  "type": "module",
+  "bin": {
+    "toolc": "./dist/cli.js"
+  },
+  "main": "./dist/cli.js",
+  "files": [
+    "dist",
+    "examples",
+    "bench",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "benchmark": "tsx src/cli.ts benchmark --config examples/config.example.json --tasks bench/tasks/example-tasks.json",
+    "serve": "tsx src/cli.ts serve --config examples/config.example.json --demo \"Find and read the repository README file.\"",
+    "serve:mcp": "tsx src/cli.ts serve --config examples/config.example.json",
+    "collect:live": "tsx src/cli.ts collect --config examples/config.live.example.json --live",
+    "serve:live": "tsx src/cli.ts serve --config examples/config.live.example.json --live --demo \"echo a message back to the caller\"",
+    "lint": "tsc -p tsconfig.eslint.json --noEmit",
+    "prepublishOnly": "npm run lint && npm run test && npm run build",
+    "verify:cursor": "node scripts/verify-cursor-mcp.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "llm",
+    "agents",
+    "agent-tools",
+    "tool-calling",
+    "context-window",
+    "compiler"
+  ],
+  "author": "toolc contributors",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/L00PLeGeNd/toolc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/L00PLeGeNd/toolc/issues"
+  },
+  "homepage": "https://github.com/L00PLeGeNd/toolc#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
