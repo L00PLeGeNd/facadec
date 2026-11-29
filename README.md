@@ -1,6 +1,9 @@
 # toolc
 
 [![CI](https://github.com/L00PLeGeNd/toolc/actions/workflows/ci.yml/badge.svg)](https://github.com/L00PLeGeNd/toolc/actions/workflows/ci.yml)
+[![Playground](https://img.shields.io/badge/playground-live-0f6b4c)](https://l00plegend.github.io/toolc/)
+
+**[Live playground](https://l00plegend.github.io/toolc/)** — type a task, watch 42 tools collapse into 3.
 
 **MCP Context Compiler** — turn a fat tool catalog into three tools the model can actually use.
 

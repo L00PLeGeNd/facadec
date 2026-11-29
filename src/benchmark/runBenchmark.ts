@@ -1,5 +1,6 @@
 import { compileCatalog } from "../compile/compileCatalog.js";
 import { selectTools } from "../compile/passes/select.js";
+import { estimateCompiledSurfaceTokens, estimateRawCatalogTokens } from "./tokens.js";
 
 import type { BenchmarkReport, BenchmarkTask, BenchmarkTaskResult, CatalogTool } from "../types.js";
 
@@ -47,36 +48,6 @@ function runTaskBenchmark(task: BenchmarkTask, catalog: CatalogTool[], limit: nu
 
 function hitsExpected(expected: string[], actualIds: string[]): boolean {
   return expected.some((token) => actualIds.some((id) => id.includes(token)));
-}
-
-function estimateRawCatalogTokens(catalog: CatalogTool[]): number {
-  return estimateTextTokens(
-    JSON.stringify(
-      catalog.map((tool) => ({
-        id: tool.id,
-        name: tool.name,
-        description: tool.description,
-        inputSchema: tool.inputSchema
-      }))
-    )
-  );
-}
-
-function estimateCompiledSurfaceTokens(compiled: ReturnType<typeof compileCatalog>): number {
-  return estimateTextTokens(
-    JSON.stringify(
-      compiled.facadeTools.map((tool) => ({
-        id: tool.id,
-        name: tool.name,
-        description: tool.description,
-        inputSchema: tool.inputSchema
-      }))
-    )
-  );
-}
-
-function estimateTextTokens(value: string): number {
-  return Math.ceil(value.length / 4);
 }
 
 function average(values: number[]): number {

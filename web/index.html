@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>toolc — MCP Context Compiler</title>
+    <meta
+      name="description"
+      content="Compile fat MCP tool catalogs into search_tools, describe_tool, and call_tool. Try the live before/after playground."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="grid-wash" aria-hidden="true"></div>
+    <main class="stage">
+      <header class="brand">
+        <p class="brand__name">toolc</p>
+        <p class="brand__pitch">Compile fat MCP catalogs into three tools the model can actually use.</p>
+      </header>
+
+      <section class="playground" aria-label="Live compile playground">
+        <form class="query" id="compile-form">
+          <label class="query__label" for="query-input">Task</label>
+          <div class="query__row">
+            <input
+              id="query-input"
+              name="query"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              value="Find and read the repository README file."
+            />
+            <button type="submit" id="compile-btn">Compile</button>
+          </div>
+          <div class="chips" id="query-chips" role="list"></div>
+        </form>
+
+        <div class="metrics" id="metrics" aria-live="polite"></div>
+
+        <div class="split">
+          <section class="pane pane--raw" aria-labelledby="raw-title">
+            <div class="pane__head">
+              <h2 id="raw-title">Raw</h2>
+              <p class="pane__stat" id="raw-stat"></p>
+            </div>
+            <ol class="tool-list" id="raw-list"></ol>
+          </section>
+
+          <section class="pane pane--compiled" aria-labelledby="compiled-title">
+            <div class="pane__head">
+              <h2 id="compiled-title">Compiled</h2>
+              <p class="pane__stat" id="compiled-stat"></p>
+            </div>
+            <ol class="tool-list" id="compiled-list"></ol>
+            <div class="underlying">
+              <p class="underlying__label">Underlying hits</p>
+              <ol class="underlying__list" id="underlying-list"></ol>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <a href="https://github.com/L00PLeGeNd/toolc">GitHub</a>
+        <a href="https://github.com/L00PLeGeNd/toolc#use-with-cursor">Cursor</a>
+        <a href="https://github.com/L00PLeGeNd/toolc/actions/workflows/ci.yml">CI</a>
+      </footer>
+    </main>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

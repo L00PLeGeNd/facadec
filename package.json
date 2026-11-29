@@ -26,7 +26,10 @@
     "serve:live": "tsx src/cli.ts serve --config examples/config.live.example.json --live --demo \"echo a message back to the caller\"",
     "lint": "tsc -p tsconfig.eslint.json --noEmit",
     "prepublishOnly": "npm run lint && npm run test && npm run build",
-    "verify:cursor": "node scripts/verify-cursor-mcp.mjs"
+    "verify:cursor": "node scripts/verify-cursor-mcp.mjs",
+    "web:dev": "vite --config web/vite.config.ts",
+    "web:build": "vite build --config web/vite.config.ts",
+    "web:preview": "vite preview --config web/vite.config.ts"
   },
   "keywords": [
     "mcp",
@@ -50,7 +53,7 @@
   "bugs": {
     "url": "https://github.com/L00PLeGeNd/toolc/issues"
   },
-  "homepage": "https://github.com/L00PLeGeNd/toolc#readme",
+  "homepage": "https://l00plegend.github.io/toolc/",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^3.24.1"
@@ -59,6 +62,7 @@
     "@types/node": "^22.10.2",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
+    "vite": "^6.4.6",
     "vitest": "^2.1.8"
   }
 }
