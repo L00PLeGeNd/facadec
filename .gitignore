@@ -12,5 +12,7 @@ coverage/
 项目计划书.md
 docs/superpowers/
 scripts/_write_*.py
-assets/
-*.gif
+scripts/demo-highlight.ps1
+scripts/capture_wt.py
+assets/*
+!assets/demo.gif

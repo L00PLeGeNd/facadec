@@ -1,14 +1,22 @@
 # toolc
 
-**Compile fat MCP tool catalogs into a 3-tool surface.**
+[![CI](https://github.com/L00PLeGeNd/toolc/actions/workflows/ci.yml/badge.svg)](https://github.com/L00PLeGeNd/toolc/actions/workflows/ci.yml)
 
-`toolc` turns large MCP/API tool catalogs into a progressive interface language models can actually use:
+**MCP Context Compiler** — turn a fat tool catalog into three tools the model can actually use.
 
-- `search_tools`
-- `describe_tool`
-- `call_tool`
+`search_tools` · `describe_tool` · `call_tool`
 
-The model no longer swallows dozens of schemas up front. It discovers tools on demand, expands only what it needs, and calls through a compiled facade.
+![toolc demo](assets/demo.gif)
+
+42 tools → 3 meta-tools. **11.0x** fewer tokens. Hit rate still **8/8**. Cursor MCP handshake: **PASS**.
+
+## Install
+
+```bash
+npm install
+npm run benchmark
+npm run verify:cursor
+```
 
 ## Before / After
 
@@ -17,37 +25,72 @@ The model no longer swallows dozens of schemas up front. It discovers tools on d
 | Raw | 42 | 2174 | 8/8 |
 | Compiled | 3 meta-tools | 198 | 8/8 |
 
-**11.0x compression** on the example catalog, with clean top-k selection and no sibling-tool noise.
+The model stops swallowing every schema up front. It discovers on demand, expands only what it needs, and calls through a compiled facade.
 
-```bash
-npm install
-npm run benchmark
+## Why toolc
+
+Agent stacks keep hitting the same wall:
+
+- too many tools
+- too much schema
+- sibling-tool confusion
+- context burned before the task starts
+
+Raw MCP is fine with a handful of tools. It gets expensive and noisy with dozens of servers.
+
+`toolc` treats that as a **compiler problem**, not a prompt problem.
+
+## What it does
+
+1. **Collect** tools from mocks or live MCP (`stdio` / `http` / `sse`)
+2. **Select** task-relevant tools with domain + action ranking
+3. **Rewrite** descriptions to cut ambiguity
+4. **Consolidate** near-duplicates into families
+5. **Facade** as `search_tools` / `describe_tool` / `call_tool`
+6. **Serve** over MCP stdio for Cursor and other hosts
+7. **Benchmark** raw vs compiled tokens and hit rate
+
+## Use with Cursor
+
+1. Merge `examples/mcp.cursor.json` into `~/.cursor/mcp.json` (set `cwd` to this repo).
+2. Reload MCP / restart Cursor.
+3. Confirm the host only sees three tools: `search_tools`, `describe_tool`, `call_tool`.
+
+```json
+{
+  "mcpServers": {
+    "toolc": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "src/cli.ts",
+        "serve",
+        "--config",
+        "examples/config.example.json"
+      ],
+      "cwd": "/absolute/path/to/toolc"
+    }
+  }
+}
 ```
 
-## Why
+Verify without opening the IDE:
 
-Modern agent stacks have a tool-surface problem:
+```bash
+npm run verify:cursor
+```
 
-- Too many tools
-- Too much schema
-- Too much sibling-tool confusion
-- Too much context wasted before the task starts
+Expected:
 
-Raw MCP catalogs are fine with a handful of tools. They get expensive and noisy with dozens of servers.
+```text
+tools/list: call_tool, describe_tool, search_tools
+search_tools: hit filesystem.read_file
+describe_tool: schema ok
+call_tool: mock dispatch ok
+Cursor-equivalent MCP handshake: PASS
+```
 
-`toolc` treats this as a **compiler problem**, not a prompt problem.
-
-## What It Does
-
-1. **Collect** tools from mocks or live MCP servers (`stdio` / `http` / `sse`)
-2. **Select** task-relevant tools with domain + action ranking
-3. **Rewrite** descriptions to reduce ambiguity
-4. **Consolidate** near-duplicates into families
-5. **Facade** the catalog as `search_tools` / `describe_tool` / `call_tool`
-6. **Serve** over MCP stdio for Cursor and other hosts
-7. **Benchmark** raw vs compiled token cost and hit rate
-
-## Quick Start
+## Quick start
 
 ```bash
 npm install
@@ -68,31 +111,6 @@ npm run collect:live
 npm run serve:live
 ```
 
-## Use With Cursor
-
-Merge into `~/.cursor/mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "toolc": {
-      "command": "npx",
-      "args": [
-        "tsx",
-        "N:/NoteGlass/src/cli.ts",
-        "serve",
-        "--config",
-        "N:/NoteGlass/examples/config.example.json"
-      ]
-    }
-  }
-}
-```
-
-Or use the checked-in template at `examples/mcp.cursor.json` and point `cwd` at this repo.
-
-The host only sees three tools. Under the hood, `toolc` searches, expands, and dispatches into the compiled catalog.
-
 ## CLI
 
 ```bash
@@ -102,69 +120,54 @@ toolc serve     --config <path> [--query <seed>] [--demo <query>] [--jsonl] [--l
 toolc benchmark --config <path> --tasks <path> [--limit <n>] [--live]
 ```
 
-Notes:
-
 - servers with `mockTools` stay offline-friendly by default
 - `--live` collects from real MCP servers and forwards `call_tool`
 - `serve` defaults to MCP stdio
 - `--demo` prints a one-shot search → describe → call walkthrough
-- `--jsonl` speaks newline-delimited JSON for local debugging
 
-## Not Another Router
+## Not another router
 
-`toolc` is not just:
+`toolc` is not just semantic search, lazy loading, or dynamic discovery.
 
-- semantic tool search
-- lazy loading
-- dynamic MCP discovery
-
-Those stop at retrieval.
-
-`toolc` compiles the interface itself:
+Those stop at retrieval. `toolc` compiles the interface:
 
 - rewrites descriptions
 - merges duplicate families
 - emits facade tools
 - measures the before/after tradeoff
 
-## Who This Is For
+## Who this is for
 
 - MCP-heavy agent builders
 - framework authors
 - local-model hackers
 - teams whose tool catalogs grow faster than their context windows
 
-## When Not To Use It
+Skip it if you only have a few tiny tools, or your provider's built-in tool search is already enough.
 
-Skip `toolc` if:
-
-- your agent has only a few tools
-- tool definitions are already tiny
-- your provider's built-in tool search is good enough
-
-## Project Layout
+## Layout
 
 ```text
 src/
-  catalog/     collect + normalize tools
+  catalog/     collect + normalize
   compile/     select → rewrite → consolidate → facade
-  runtime/     MCP server, search/describe/call, upstream pool
+  runtime/     MCP server + upstream pool
   benchmark/   raw vs compiled reports
-examples/      mock catalog, live echo upstream, Cursor config
-bench/tasks/   example benchmark suite
-tests/         unit + live integration tests
+examples/      mock catalog, live echo, Cursor config
+bench/tasks/   example suite
+tests/
 .github/       CI
 ```
 
 ## Status
 
-MVP is working end-to-end:
+MVP end-to-end:
 
 - collect from mocks or live MCP
 - compile with clean selection
 - serve three meta-tools over MCP stdio
 - forward live `call_tool` to upstream servers
-- publishable benchmark: **42 → 3 tools, 11.0x, 8/8**
+- publishable numbers: **42 → 3 tools, 11.0x, 8/8**
 
 ## License
 
