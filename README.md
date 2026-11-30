@@ -1,19 +1,44 @@
 # facadec
 
 [![CI](https://github.com/L00PLeGeNd/facadec/actions/workflows/ci.yml/badge.svg)](https://github.com/L00PLeGeNd/facadec/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/facadec.svg)](https://www.npmjs.com/package/facadec)
 [![Playground](https://img.shields.io/badge/playground-live-0f766e)](https://l00plegend.github.io/facadec/)
+[![MCP Registry](https://img.shields.io/badge/MCP-Registry-111827)](https://registry.modelcontextprotocol.io/)
+[![L00PLeGeNd/facadec MCP server](https://glama.ai/mcp/servers/L00PLeGeNd/facadec/badges/score.svg)](https://glama.ai/mcp/servers/L00PLeGeNd/facadec)
 
 **Facade Compiler for MCP** — compile a fat tool catalog into three tools an agent can actually afford to see.
 
 `search_tools` · `describe_tool` · `call_tool`
 
-**[Live playground](https://l00plegend.github.io/facadec/)** · [Verify in Cursor](#verify-in-cursor)
+**[Live playground](https://l00plegend.github.io/facadec/)** · [Verify in Cursor](#verify-in-cursor) · [Glama listing](https://glama.ai/mcp/servers/L00PLeGeNd/facadec)
 
 ![facadec playground](assets/playground.jpg)
 
 <video src="assets/demo.mp4" controls width="880" autoplay muted loop playsinline>
   <a href="assets/demo.mp4">Watch the continuous terminal demo (mp4)</a>
 </video>
+
+## Install
+
+```bash
+npm i -g facadec
+```
+
+Or run from the repo:
+
+```bash
+git clone https://github.com/L00PLeGeNd/facadec.git
+cd facadec
+npm install
+npm run build
+```
+
+Quick check:
+
+```bash
+npm run benchmark
+npm run verify:cursor
+```
 
 ## The pitch
 
@@ -37,7 +62,6 @@ Example catalog: `examples/config.example.json` · tasks: `bench/tasks/example-t
 **11.0x** smaller tool surface on the example suite, with the same 8/8 hit rate.
 
 ```bash
-npm install
 npm run benchmark
 ```
 
@@ -89,7 +113,7 @@ Cursor-equivalent MCP handshake: PASS
 
 ## Use with Cursor
 
-Merge into `~/.cursor/mcp.json` (set `cwd` to this repo):
+From a clone (set `cwd` to this repo):
 
 ```json
 {
@@ -108,6 +132,8 @@ Merge into `~/.cursor/mcp.json` (set `cwd` to this repo):
   }
 }
 ```
+
+Or after `npm i -g facadec`, point `command` at `facadec` and keep the same `serve --config ...` args.
 
 Template: [`examples/mcp.cursor.json`](examples/mcp.cursor.json).
 
