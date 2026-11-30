@@ -67,13 +67,17 @@ npm run benchmark
 
 ## Cursor proof
 
-`toolc` is hanging in Cursor as an MCP server. The host only sees three tools. A real session ran this chain:
+Cursor MCP panel shows `toolc` connected from `~/.cursor/mcp.json` with exactly three tools:
+
+`search_tools` · `describe_tool` · `call_tool`
+
+![Cursor MCP proof](assets/cursor-proof.png)
+
+A live host session then ran the progressive chain:
 
 1. `search_tools` → top hit `filesystem.read_file`
 2. `describe_tool` → compiled schema, required `path`
 3. `call_tool` → mock dispatch ok for `README.md`
-
-![Cursor MCP proof](assets/cursor-proof.png)
 
 Transcript: [`assets/cursor-proof.json`](assets/cursor-proof.json)
 
