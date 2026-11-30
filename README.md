@@ -7,7 +7,9 @@
 
 `search_tools` · `describe_tool` · `call_tool`
 
-**[Live playground](https://l00plegend.github.io/facadec/)** · [Cursor proof](#cursor-proof)
+**[Live playground](https://l00plegend.github.io/facadec/)** · [Verify in Cursor](#verify-in-cursor)
+
+![facadec playground](assets/playground.png)
 
 <video src="assets/demo.mp4" controls width="880" autoplay muted loop playsinline>
   <a href="assets/demo.mp4">Watch the continuous terminal demo (mp4)</a>
@@ -67,19 +69,9 @@ npm run benchmark
 | Serve | MCP stdio runtime with optional live `call_tool` forwarding |
 | Benchmark | Raw vs compiled tokens and hit rate |
 
-## Cursor proof
+## Verify in Cursor
 
-Privacy-safe proof of the live Cursor MCP hang: only `facadec` is shown (other servers/chats redacted). Host surface is exactly three tools, then a real progressive call.
-
-![Cursor MCP proof](assets/cursor-proof.png)
-
-1. `search_tools` → top hit `filesystem.read_file` (score 57)
-2. `describe_tool` → schema ok, required `path`
-3. `call_tool` → mock dispatch ok for `README.md`
-
-Transcript: [`assets/cursor-proof.json`](assets/cursor-proof.json)
-
-Verify locally:
+Host surface is always three tools. Prove it locally:
 
 ```bash
 npm run verify:cursor
@@ -196,7 +188,7 @@ MVP is end-to-end and public:
 - compile with clean selection
 - serve three meta-tools over MCP stdio
 - forward live `call_tool` to upstream servers
-- playground + Cursor proof + CI
+- playground + continuous terminal demo + CI
 - publishable numbers: **42 → 3 tools, 11.0x, 8/8**
 
 ## License

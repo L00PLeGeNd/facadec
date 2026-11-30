@@ -25,7 +25,7 @@
       <nav class="nav">
         <a href="https://github.com/L00PLeGeNd/facadec">GitHub</a>
         <a href="https://github.com/L00PLeGeNd/facadec#use-with-cursor">Cursor</a>
-        <a href="#proof">Proof</a>
+        <a href="#verify">Verify</a>
       </nav>
     </header>
 
@@ -110,24 +110,20 @@
         </div>
       </section>
 
-      <section class="proof" id="proof">
-        <h2>Cursor proof</h2>
+      <section class="proof" id="verify">
+        <h2>Verify in Cursor</h2>
         <p>
-          Privacy-safe hang proof: only <span class="mono">facadec</span>, three host tools, then a real
-          <span class="mono">search → describe → call</span> chain.
+          Wire <span class="mono">facadec</span> into <span class="mono">~/.cursor/mcp.json</span>, then run
+          <span class="mono">npm run verify:cursor</span>. Host surface stays three tools:
+          <span class="mono">search_tools</span>,
+          <span class="mono">describe_tool</span>,
+          <span class="mono">call_tool</span>.
         </p>
-        <figure>
-          <img
-            src="./cursor-proof.png"
-            width="1200"
-            height="980"
-            alt="Privacy-safe Cursor MCP proof for facadec with three tools and live call chain"
-          />
-          <figcaption>
-            Redacted to facadec-only. Transcript:
-            <span class="mono">assets/cursor-proof.json</span>.
-          </figcaption>
-        </figure>
+        <pre class="code">tools/list: call_tool, describe_tool, search_tools
+search_tools: hit filesystem.read_file
+describe_tool: schema ok
+call_tool: mock dispatch ok
+Cursor-equivalent MCP handshake: PASS</pre>
       </section>
 
       <section class="get">
