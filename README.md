@@ -67,16 +67,12 @@ npm run benchmark
 
 ## Cursor proof
 
-Cursor MCP panel shows `toolc` connected from `~/.cursor/mcp.json` with exactly three tools:
-
-`search_tools` · `describe_tool` · `call_tool`
+Privacy-safe proof of the live Cursor MCP hang: only `toolc` is shown (other servers/chats redacted). Host surface is exactly three tools, then a real progressive call.
 
 ![Cursor MCP proof](assets/cursor-proof.png)
 
-A live host session then ran the progressive chain:
-
-1. `search_tools` → top hit `filesystem.read_file`
-2. `describe_tool` → compiled schema, required `path`
+1. `search_tools` → top hit `filesystem.read_file` (score 57)
+2. `describe_tool` → schema ok, required `path`
 3. `call_tool` → mock dispatch ok for `README.md`
 
 Transcript: [`assets/cursor-proof.json`](assets/cursor-proof.json)

@@ -1,57 +1,33 @@
 {
   "host": "Cursor MCP",
   "server": "toolc",
+  "privacy": "redacted toolc-only panel; no other servers/chats/account UI",
+  "config": "~/.cursor/mcp.json",
   "exposedTools": [
     "search_tools",
     "describe_tool",
     "call_tool"
   ],
+  "handshake": "PASS",
   "task": "Find and read the repository README file.",
   "steps": [
     {
       "tool": "search_tools",
-      "arguments": {
-        "query": "Find and read the repository README file.",
-        "limit": 5
-      },
-      "result": {
-        "matchCount": 3,
-        "top": [
-          "filesystem.read_file",
-          "filesystem.search_files",
-          "filesystem.stat_file"
-        ]
-      }
+      "top": "filesystem.read_file",
+      "score": 57
     },
     {
       "tool": "describe_tool",
-      "arguments": {
-        "id": "filesystem.read_file"
-      },
-      "result": {
-        "kind": "compiled",
-        "compiledId": "filesystem.read_file#compiled",
-        "required": [
-          "path"
-        ]
-      }
+      "id": "filesystem.read_file",
+      "required": [
+        "path"
+      ]
     },
     {
       "tool": "call_tool",
-      "arguments": {
-        "id": "filesystem.read_file",
-        "arguments": {
-          "path": "README.md"
-        }
-      },
-      "result": {
-        "mode": "mock",
-        "ok": true,
-        "resolvedToolId": "filesystem.read_file",
-        "echo": {
-          "path": "README.md"
-        }
-      }
+      "id": "filesystem.read_file",
+      "ok": true,
+      "path": "README.md"
     }
   ]
 }
