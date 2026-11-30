@@ -6,28 +6,43 @@
     <title>toolc — MCP Context Compiler</title>
     <meta
       name="description"
-      content="Compile fat MCP tool catalogs into search_tools, describe_tool, and call_tool. Try the live before/after playground."
+      content="toolc compiles large MCP tool catalogs into search_tools, describe_tool, and call_tool. Live before/after playground."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <div class="grid-wash" aria-hidden="true"></div>
-    <main class="stage">
-      <header class="brand">
-        <p class="brand__name">toolc</p>
-        <p class="brand__pitch">Compile fat MCP catalogs into three tools the model can actually use.</p>
-      </header>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="veil" aria-hidden="true"></div>
 
-      <section class="playground" aria-label="Live compile playground">
-        <form class="query" id="compile-form">
-          <label class="query__label" for="query-input">Task</label>
-          <div class="query__row">
+    <header class="top">
+      <a class="mark" href="#stage">toolc</a>
+      <nav class="nav">
+        <a href="https://github.com/L00PLeGeNd/toolc">GitHub</a>
+        <a href="https://github.com/L00PLeGeNd/toolc#use-with-cursor">Cursor</a>
+        <a href="#proof">Proof</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="stage">
+        <p class="kicker enter" style="--d: 0.05s">MCP Context Compiler</p>
+        <h1 class="brand enter" style="--d: 0.12s">toolc</h1>
+        <p class="lede enter" style="--d: 0.22s">
+          Agents drown in tool schemas. toolc compiles a fat MCP catalog into three tools:
+          <span class="mono">search_tools</span>,
+          <span class="mono">describe_tool</span>,
+          <span class="mono">call_tool</span>.
+        </p>
+
+        <form class="query enter" style="--d: 0.32s" id="compile-form">
+          <label for="query-input">Task</label>
+          <div class="query__line">
             <input
               id="query-input"
               name="query"
@@ -36,42 +51,100 @@
               spellcheck="false"
               value="Find and read the repository README file."
             />
-            <button type="submit" id="compile-btn">Compile</button>
+            <button type="submit">Compile</button>
           </div>
-          <div class="chips" id="query-chips" role="list"></div>
+          <ul class="samples" id="query-samples"></ul>
         </form>
 
-        <div class="metrics" id="metrics" aria-live="polite"></div>
-
-        <div class="split">
-          <section class="pane pane--raw" aria-labelledby="raw-title">
-            <div class="pane__head">
-              <h2 id="raw-title">Raw</h2>
-              <p class="pane__stat" id="raw-stat"></p>
-            </div>
-            <ol class="tool-list" id="raw-list"></ol>
-          </section>
-
-          <section class="pane pane--compiled" aria-labelledby="compiled-title">
-            <div class="pane__head">
-              <h2 id="compiled-title">Compiled</h2>
-              <p class="pane__stat" id="compiled-stat"></p>
-            </div>
-            <ol class="tool-list" id="compiled-list"></ol>
-            <div class="underlying">
-              <p class="underlying__label">Underlying hits</p>
-              <ol class="underlying__list" id="underlying-list"></ol>
-            </div>
-          </section>
+        <div class="ratio enter" style="--d: 0.42s" aria-live="polite">
+          <p class="ratio__num" id="ratio-num">11.0×</p>
+          <p class="ratio__cap" id="ratio-cap">token surface · 42 tools → 3 · 2174 → 198</p>
         </div>
       </section>
 
-      <footer class="foot">
-        <a href="https://github.com/L00PLeGeNd/toolc">GitHub</a>
-        <a href="https://github.com/L00PLeGeNd/toolc#use-with-cursor">Cursor</a>
-        <a href="https://github.com/L00PLeGeNd/toolc/actions/workflows/ci.yml">CI</a>
-      </footer>
+      <section class="listing enter" style="--d: 0.5s" aria-label="Raw versus compiled surface">
+        <div class="col col--raw">
+          <header class="col__head">
+            <h2>Raw surface</h2>
+            <p id="raw-stat">42 tools · 2174 tok</p>
+          </header>
+          <ol class="dump" id="raw-list"></ol>
+        </div>
+        <div class="rule" aria-hidden="true"></div>
+        <div class="col col--ir">
+          <header class="col__head">
+            <h2>Compiled IR</h2>
+            <p id="compiled-stat">3 tools · 198 tok</p>
+          </header>
+          <ol class="ir" id="compiled-list"></ol>
+          <div class="hits">
+            <p class="hits__label">// underlying</p>
+            <ol id="underlying-list"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <div>
+          <h2>Why</h2>
+          <p>
+            MCP makes tool wiring easy. It also makes tool surfaces fat. Forty schemas look fine in a
+            demo and expensive in a real agent loop: more tokens, more sibling confusion, worse
+            selection. toolc treats that as a compiler problem—shrink the interface the model sees,
+            keep the upstream tools reachable.
+          </p>
+        </div>
+        <div>
+          <h2>Pipeline</h2>
+          <pre class="pipe">collect → select → rewrite → consolidate → facade → serve</pre>
+          <p>
+            Selection ranks by domain and action. Rewrite cuts ambiguity. Consolidation groups near
+            duplicates. The facade is always the same three meta-tools, served over MCP stdio for
+            Cursor and other hosts.
+          </p>
+        </div>
+      </section>
+
+      <section class="proof" id="proof">
+        <h2>Cursor proof</h2>
+        <p>
+          Same host session: only three tools exposed, then a real
+          <span class="mono">search → describe → call</span> chain.
+        </p>
+        <figure>
+          <img
+            src="/cursor-proof.png"
+            width="1200"
+            height="720"
+            alt="Cursor MCP proof: search_tools, describe_tool, then call_tool for filesystem.read_file"
+          />
+          <figcaption>
+            Captured against the live toolc MCP server in Cursor. Full transcript in
+            <span class="mono">assets/cursor-proof.json</span>.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="get">
+        <h2>Get it</h2>
+        <pre class="code">npm install
+npm run benchmark
+npm run verify:cursor</pre>
+        <p>
+          <a href="https://github.com/L00PLeGeNd/toolc">Source</a>
+          ·
+          <a href="https://github.com/L00PLeGeNd/toolc#use-with-cursor">Wire into Cursor</a>
+          ·
+          <a href="https://github.com/L00PLeGeNd/toolc/actions">CI</a>
+        </p>
+      </section>
     </main>
+
+    <footer class="foot">
+      <span>toolc</span>
+      <span>MIT</span>
+    </footer>
+
     <script type="module" src="/main.ts"></script>
   </body>
 </html>

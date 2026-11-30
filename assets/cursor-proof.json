@@ -1,0 +1,57 @@
+{
+  "host": "Cursor MCP",
+  "server": "toolc",
+  "exposedTools": [
+    "search_tools",
+    "describe_tool",
+    "call_tool"
+  ],
+  "task": "Find and read the repository README file.",
+  "steps": [
+    {
+      "tool": "search_tools",
+      "arguments": {
+        "query": "Find and read the repository README file.",
+        "limit": 5
+      },
+      "result": {
+        "matchCount": 3,
+        "top": [
+          "filesystem.read_file",
+          "filesystem.search_files",
+          "filesystem.stat_file"
+        ]
+      }
+    },
+    {
+      "tool": "describe_tool",
+      "arguments": {
+        "id": "filesystem.read_file"
+      },
+      "result": {
+        "kind": "compiled",
+        "compiledId": "filesystem.read_file#compiled",
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "tool": "call_tool",
+      "arguments": {
+        "id": "filesystem.read_file",
+        "arguments": {
+          "path": "README.md"
+        }
+      },
+      "result": {
+        "mode": "mock",
+        "ok": true,
+        "resolvedToolId": "filesystem.read_file",
+        "echo": {
+          "path": "README.md"
+        }
+      }
+    }
+  ]
+}

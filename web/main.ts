@@ -16,15 +16,16 @@ const rawTokenEstimate = estimateRawCatalogTokens(catalog);
 
 const form = document.querySelector<HTMLFormElement>("#compile-form")!;
 const input = document.querySelector<HTMLInputElement>("#query-input")!;
-const chips = document.querySelector<HTMLDivElement>("#query-chips")!;
-const metrics = document.querySelector<HTMLDivElement>("#metrics")!;
+const samples = document.querySelector<HTMLUListElement>("#query-samples")!;
+const ratioNum = document.querySelector<HTMLParagraphElement>("#ratio-num")!;
+const ratioCap = document.querySelector<HTMLParagraphElement>("#ratio-cap")!;
 const rawStat = document.querySelector<HTMLParagraphElement>("#raw-stat")!;
 const compiledStat = document.querySelector<HTMLParagraphElement>("#compiled-stat")!;
 const rawList = document.querySelector<HTMLOListElement>("#raw-list")!;
 const compiledList = document.querySelector<HTMLOListElement>("#compiled-list")!;
 const underlyingList = document.querySelector<HTMLOListElement>("#underlying-list")!;
 
-renderChips();
+renderSamples();
 runCompile(input.value);
 
 form.addEventListener("submit", (event) => {
@@ -38,35 +39,36 @@ function buildCatalog(config: CompilerConfig): CatalogTool[] {
   );
 }
 
-function renderChips(): void {
-  chips.replaceChildren(
+function renderSamples(): void {
+  samples.replaceChildren(
     ...PRESET_QUERIES.map((query) => {
+      const item = document.createElement("li");
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "chip";
-      button.textContent = shorten(query, 42);
+      button.textContent = query;
       button.title = query;
       button.addEventListener("click", () => {
         input.value = query;
-        setActiveChip(query);
+        setActiveSample(query);
         runCompile(query);
       });
-      return button;
+      item.append(button);
+      return item;
     })
   );
-  setActiveChip(input.value);
+  setActiveSample(input.value);
 }
 
-function setActiveChip(query: string): void {
-  for (const chip of chips.querySelectorAll<HTMLButtonElement>(".chip")) {
-    chip.classList.toggle("is-active", chip.title === query);
+function setActiveSample(query: string): void {
+  for (const button of samples.querySelectorAll<HTMLButtonElement>("button")) {
+    button.classList.toggle("is-active", button.title === query);
   }
 }
 
 function runCompile(query: string): void {
   const q = query || "Find and read the repository README file.";
   input.value = q;
-  setActiveChip(q);
+  setActiveSample(q);
 
   const ranked = selectTools(q, catalog, 5);
   const compiled = compileCatalog(q, catalog, 5);
@@ -74,17 +76,22 @@ function runCompile(query: string): void {
   const ratio = (rawTokenEstimate / Math.max(compiledTokens, 1)).toFixed(1);
   const topIds = new Set(ranked.map((tool) => tool.id));
 
-  metrics.innerHTML = `<span>${catalog.length} → 3 tools</span><span><strong>${ratio}x</strong> fewer tokens</span><span class="ok">facade ready</span>`;
+  ratioNum.textContent = `${ratio}×`;
+  ratioCap.textContent = `token surface · ${catalog.length} tools → ${compiled.facadeTools.length} · ${rawTokenEstimate} → ${compiledTokens}`;
   rawStat.textContent = `${catalog.length} tools · ${rawTokenEstimate} tok`;
   compiledStat.textContent = `${compiled.facadeTools.length} tools · ${compiledTokens} tok`;
+
+  ratioNum.classList.remove("is-pulse");
+  void ratioNum.offsetWidth;
+  ratioNum.classList.add("is-pulse");
 
   rawList.replaceChildren(
     ...catalog.map((tool) => {
       const item = document.createElement("li");
-      if (!topIds.has(tool.id)) {
-        item.classList.add("is-dim");
+      if (topIds.has(tool.id)) {
+        item.classList.add("is-hit");
       }
-      item.innerHTML = `<span>${escapeHtml(tool.id)}</span><span class="desc">${escapeHtml(tool.description)}</span>`;
+      item.innerHTML = `<span>${escapeHtml(tool.id)}</span>`;
       return item;
     })
   );
@@ -92,7 +99,7 @@ function runCompile(query: string): void {
   compiledList.replaceChildren(
     ...compiled.facadeTools.map((tool) => {
       const item = document.createElement("li");
-      item.innerHTML = `<span>${escapeHtml(tool.name)}</span><span class="desc">${escapeHtml(tool.description)}</span>`;
+      item.innerHTML = `<span class="name">${escapeHtml(tool.name)}</span><span class="desc">${escapeHtml(tool.description)}</span>`;
       return item;
     })
   );
@@ -105,18 +112,10 @@ function runCompile(query: string): void {
       return item;
     })
   );
-
-  metrics.classList.remove("flash");
-  void metrics.offsetWidth;
-  metrics.classList.add("flash");
 }
 
 function unique(values: string[]): string[] {
   return [...new Set(values)];
-}
-
-function shorten(value: string, max: number): string {
-  return value.length > max ? `${value.slice(0, max - 1)}…` : value;
 }
 
 function escapeHtml(value: string): string {

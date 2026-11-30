@@ -1,7 +1,7 @@
 {
   "name": "toolc",
   "version": "0.1.0",
-  "description": "Compile fat MCP tool catalogs into search_tools, describe_tool, and call_tool.",
+  "description": "MCP Context Compiler: compile fat MCP tool catalogs into search_tools, describe_tool, and call_tool.",
   "type": "module",
   "bin": {
     "toolc": "./dist/cli.js"

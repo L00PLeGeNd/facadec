@@ -17,3 +17,5 @@ scripts/demo-highlight.ps1
 scripts/capture_wt.py
 assets/*
 !assets/demo.gif
+!assets/cursor-proof.png
+!assets/cursor-proof.json
