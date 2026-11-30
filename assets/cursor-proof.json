@@ -1,7 +1,7 @@
 {
   "host": "Cursor MCP",
-  "server": "toolc",
-  "privacy": "redacted toolc-only panel; no other servers/chats/account UI",
+  "server": "facadec",
+  "privacy": "redacted facadec-only panel; no other servers/chats/account UI",
   "config": "~/.cursor/mcp.json",
   "exposedTools": [
     "search_tools",

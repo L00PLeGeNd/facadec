@@ -1,10 +1,10 @@
 {
-  "name": "toolc",
+  "name": "facadec",
   "version": "0.1.0",
-  "description": "MCP Context Compiler: compile fat MCP tool catalogs into search_tools, describe_tool, and call_tool.",
+  "description": "Facade Compiler for MCP: compile fat tool catalogs into search_tools, describe_tool, and call_tool.",
   "type": "module",
   "bin": {
-    "toolc": "./dist/cli.js"
+    "facadec": "./dist/cli.js"
   },
   "main": "./dist/cli.js",
   "files": [
@@ -41,19 +41,19 @@
     "context-window",
     "compiler"
   ],
-  "author": "toolc contributors",
+  "author": "facadec contributors",
   "license": "MIT",
   "engines": {
     "node": ">=20"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/L00PLeGeNd/toolc.git"
+    "url": "git+https://github.com/L00PLeGeNd/facadec.git"
   },
   "bugs": {
-    "url": "https://github.com/L00PLeGeNd/toolc/issues"
+    "url": "https://github.com/L00PLeGeNd/facadec/issues"
   },
-  "homepage": "https://l00plegend.github.io/toolc/",
+  "homepage": "https://l00plegend.github.io/facadec/",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^3.24.1"

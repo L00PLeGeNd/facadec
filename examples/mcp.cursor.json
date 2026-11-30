@@ -1,15 +1,15 @@
-{
-  "mcpServers": {
-    "toolc": {
-      "command": "npx",
-      "args": [
-        "tsx",
-        "src/cli.ts",
-        "serve",
-        "--config",
-        "examples/config.example.json"
-      ],
-      "cwd": "N:/NoteGlass"
-    }
-  }
-}
+{
+  "mcpServers": {
+    "facadec": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "src/cli.ts",
+        "serve",
+        "--config",
+        "examples/config.example.json"
+      ],
+      "cwd": "N:/NoteGlass"
+    }
+  }
+}

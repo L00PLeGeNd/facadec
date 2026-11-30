@@ -1,15 +1,17 @@
-# toolc
+# facadec
 
-[![CI](https://github.com/L00PLeGeNd/toolc/actions/workflows/ci.yml/badge.svg)](https://github.com/L00PLeGeNd/toolc/actions/workflows/ci.yml)
-[![Playground](https://img.shields.io/badge/playground-live-0f766e)](https://l00plegend.github.io/toolc/)
+[![CI](https://github.com/L00PLeGeNd/facadec/actions/workflows/ci.yml/badge.svg)](https://github.com/L00PLeGeNd/facadec/actions/workflows/ci.yml)
+[![Playground](https://img.shields.io/badge/playground-live-0f766e)](https://l00plegend.github.io/facadec/)
 
-**MCP Context Compiler** — compile a fat MCP tool catalog into three tools an agent can actually afford to see.
+**Facade Compiler for MCP** — compile a fat tool catalog into three tools an agent can actually afford to see.
 
 `search_tools` · `describe_tool` · `call_tool`
 
-**[Live playground](https://l00plegend.github.io/toolc/)** · [Cursor proof](#cursor-proof)
+**[Live playground](https://l00plegend.github.io/facadec/)** · [Cursor proof](#cursor-proof)
 
-![toolc terminal demo](assets/demo.gif)
+<video src="assets/demo.mp4" controls width="880" autoplay muted loop playsinline>
+  <a href="assets/demo.mp4">Watch the continuous terminal demo (mp4)</a>
+</video>
 
 ## The pitch
 
@@ -19,7 +21,7 @@ Modern agents keep wiring more MCP servers. Each server dumps more schemas into 
 - sibling-tool confusion (`search_issues` vs `search_code` vs `search_docs`)
 - brittle selection that looks fine in demos and fails under real catalogs
 
-`toolc` treats that as a **compiler problem**, not a prompt-engineering problem. It collects upstream tools, selects for the task, rewrites descriptions, consolidates near-duplicates, and emits a stable three-tool facade. The host only ever lists those three. Under the hood, calls still reach the original tools.
+`facadec` treats that as a **compiler problem**, not a prompt-engineering problem. It collects upstream tools, selects for the task, rewrites descriptions, consolidates near-duplicates, and emits a stable three-tool facade. The host only ever lists those three. Under the hood, calls still reach the original tools.
 
 ## Before / after
 
@@ -67,7 +69,7 @@ npm run benchmark
 
 ## Cursor proof
 
-Privacy-safe proof of the live Cursor MCP hang: only `toolc` is shown (other servers/chats redacted). Host surface is exactly three tools, then a real progressive call.
+Privacy-safe proof of the live Cursor MCP hang: only `facadec` is shown (other servers/chats redacted). Host surface is exactly three tools, then a real progressive call.
 
 ![Cursor MCP proof](assets/cursor-proof.png)
 
@@ -100,7 +102,7 @@ Merge into `~/.cursor/mcp.json` (set `cwd` to this repo):
 ```json
 {
   "mcpServers": {
-    "toolc": {
+    "facadec": {
       "command": "npx",
       "args": [
         "tsx",
@@ -109,7 +111,7 @@ Merge into `~/.cursor/mcp.json` (set `cwd` to this repo):
         "--config",
         "examples/config.example.json"
       ],
-      "cwd": "/absolute/path/to/toolc"
+      "cwd": "/absolute/path/to/facadec"
     }
   }
 }
@@ -142,10 +144,10 @@ npm run serve:live
 ## CLI
 
 ```bash
-toolc collect   --config <path> [--live]
-toolc compile   --config <path> --query <text> [--limit <n>] [--live]
-toolc serve     --config <path> [--query <seed>] [--demo <query>] [--jsonl] [--live]
-toolc benchmark --config <path> --tasks <path> [--limit <n>] [--live]
+facadec collect   --config <path> [--live]
+facadec compile   --config <path> --query <text> [--limit <n>] [--live]
+facadec serve     --config <path> [--query <seed>] [--demo <query>] [--jsonl] [--live]
+facadec benchmark --config <path> --tasks <path> [--limit <n>] [--live]
 ```
 
 - `mockTools` keep demos offline by default
@@ -155,7 +157,7 @@ toolc benchmark --config <path> --tasks <path> [--limit <n>] [--live]
 
 ## Not another router
 
-Routers and lazy loaders stop at retrieval. `toolc` compiles the interface:
+Routers and lazy loaders stop at retrieval. `facadec` compiles the interface:
 
 - rewrites descriptions
 - merges duplicate families

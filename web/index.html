@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>toolc — MCP Context Compiler</title>
+    <title>facadec — Facade Compiler for MCP</title>
     <meta
       name="description"
-      content="toolc compiles large MCP tool catalogs into search_tools, describe_tool, and call_tool. Live before/after playground."
+      content="facadec compiles large MCP tool catalogs into search_tools, describe_tool, and call_tool. Live before/after playground."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,20 +21,20 @@
     <div class="veil" aria-hidden="true"></div>
 
     <header class="top">
-      <a class="mark" href="#stage">toolc</a>
+      <a class="mark" href="#stage">facadec</a>
       <nav class="nav">
-        <a href="https://github.com/L00PLeGeNd/toolc">GitHub</a>
-        <a href="https://github.com/L00PLeGeNd/toolc#use-with-cursor">Cursor</a>
+        <a href="https://github.com/L00PLeGeNd/facadec">GitHub</a>
+        <a href="https://github.com/L00PLeGeNd/facadec#use-with-cursor">Cursor</a>
         <a href="#proof">Proof</a>
       </nav>
     </header>
 
     <main>
       <section class="hero" id="stage">
-        <p class="kicker enter" style="--d: 0.05s">MCP Context Compiler</p>
-        <h1 class="brand enter" style="--d: 0.12s">toolc</h1>
+        <p class="kicker enter" style="--d: 0.05s">Facade Compiler for MCP</p>
+        <h1 class="brand enter" style="--d: 0.12s">facadec</h1>
         <p class="lede enter" style="--d: 0.22s">
-          Agents drown in tool schemas. toolc compiles a fat MCP catalog into three tools:
+          Agents drown in tool schemas. facadec compiles a fat MCP catalog into three tools:
           <span class="mono">search_tools</span>,
           <span class="mono">describe_tool</span>,
           <span class="mono">call_tool</span>.
@@ -60,6 +60,11 @@
           <p class="ratio__num" id="ratio-num">11.0×</p>
           <p class="ratio__cap" id="ratio-cap">token surface · 42 tools → 3 · 2174 → 198</p>
         </div>
+
+        <figure class="demo enter" style="--d: 0.48s">
+          <video src="./demo.mp4" controls autoplay muted loop playsinline preload="metadata"></video>
+          <figcaption>Continuous terminal run: verify + compile facade.</figcaption>
+        </figure>
       </section>
 
       <section class="listing enter" style="--d: 0.5s" aria-label="Raw versus compiled surface">
@@ -90,7 +95,7 @@
           <p>
             MCP makes tool wiring easy. It also makes tool surfaces fat. Forty schemas look fine in a
             demo and expensive in a real agent loop: more tokens, more sibling confusion, worse
-            selection. toolc treats that as a compiler problem—shrink the interface the model sees,
+            selection. facadec treats that as a compiler problem—shrink the interface the model sees,
             keep the upstream tools reachable.
           </p>
         </div>
@@ -108,18 +113,18 @@
       <section class="proof" id="proof">
         <h2>Cursor proof</h2>
         <p>
-          Privacy-safe hang proof: only <span class="mono">toolc</span>, three host tools, then a real
+          Privacy-safe hang proof: only <span class="mono">facadec</span>, three host tools, then a real
           <span class="mono">search → describe → call</span> chain.
         </p>
         <figure>
           <img
-            src="/cursor-proof.png"
+            src="./cursor-proof.png"
             width="1200"
             height="980"
-            alt="Privacy-safe Cursor MCP proof for toolc with three tools and live call chain"
+            alt="Privacy-safe Cursor MCP proof for facadec with three tools and live call chain"
           />
           <figcaption>
-            Redacted to toolc-only. Transcript:
+            Redacted to facadec-only. Transcript:
             <span class="mono">assets/cursor-proof.json</span>.
           </figcaption>
         </figure>
@@ -131,17 +136,17 @@
 npm run benchmark
 npm run verify:cursor</pre>
         <p>
-          <a href="https://github.com/L00PLeGeNd/toolc">Source</a>
+          <a href="https://github.com/L00PLeGeNd/facadec">Source</a>
           ·
-          <a href="https://github.com/L00PLeGeNd/toolc#use-with-cursor">Wire into Cursor</a>
+          <a href="https://github.com/L00PLeGeNd/facadec#use-with-cursor">Wire into Cursor</a>
           ·
-          <a href="https://github.com/L00PLeGeNd/toolc/actions">CI</a>
+          <a href="https://github.com/L00PLeGeNd/facadec/actions">CI</a>
         </p>
       </section>
     </main>
 
     <footer class="foot">
-      <span>toolc</span>
+      <span>facadec</span>
       <span>MIT</span>
     </footer>
 
