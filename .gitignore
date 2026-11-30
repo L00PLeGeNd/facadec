@@ -12,9 +12,21 @@ coverage/
 !.env.example
 项目计划书.md
 docs/superpowers/
+
+# one-shot / obsolete local tooling
 scripts/_write_*.py
+scripts/_*.py
 scripts/demo-highlight.ps1
 scripts/capture_wt.py
+scripts/capture_burst.py
+scripts/capture_playground.mjs
+scripts/record_demo_gif.py
+scripts/record_demo_video.py
+scripts/record_continuous_demo.py
+scripts/record_clean_demo.py
+scripts/make_cursor_proof.py
+scripts/rebrand_facadec.py
+
 assets/*
 !assets/demo.mp4
 !assets/playground.jpg

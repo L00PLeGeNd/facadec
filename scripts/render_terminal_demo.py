@@ -10,7 +10,7 @@ import imageio.v2 as imageio
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(r"N:\NoteGlass")
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "demo.mp4"
 WEB = ROOT / "web" / "public" / "demo.mp4"
 FPS = 20

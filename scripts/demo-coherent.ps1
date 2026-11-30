@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Continue'
-Set-Location N:\NoteGlass
+Set-Location $PSScriptRoot\..
 $Host.UI.RawUI.WindowTitle = 'facadec-demo'
 try {
   $Host.UI.RawUI.BackgroundColor = 'Black'
