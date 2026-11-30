@@ -9,7 +9,7 @@
 
 **[Live playground](https://l00plegend.github.io/facadec/)** · [Verify in Cursor](#verify-in-cursor)
 
-![facadec playground](assets/playground.png)
+![facadec playground](assets/playground.jpg)
 
 <video src="assets/demo.mp4" controls width="880" autoplay muted loop playsinline>
   <a href="assets/demo.mp4">Watch the continuous terminal demo (mp4)</a>

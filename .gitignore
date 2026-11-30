@@ -17,4 +17,4 @@ scripts/demo-highlight.ps1
 scripts/capture_wt.py
 assets/*
 !assets/demo.mp4
-!assets/playground.png
+!assets/playground.jpg
