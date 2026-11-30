@@ -64,5 +64,6 @@
     "typescript": "^5.7.2",
     "vite": "^6.4.6",
     "vitest": "^2.1.8"
-  }
+  },
+  "mcpName": "io.github.L00PLeGeNd/facadec"
 }

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.L00PLeGeNd/facadec",
+  "title": "facadec",
+  "description": "Compile fat MCP tool catalogs into search_tools, describe_tool, and call_tool.",
+  "repository": {
+    "url": "https://github.com/L00PLeGeNd/facadec",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "facadec",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve",
+          "description": "Start the MCP stdio server"
+        },
+        {
+          "type": "named",
+          "name": "--config",
+          "description": "Path to facadec config JSON",
+          "isRequired": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

@@ -30,3 +30,5 @@ scripts/rebrand_facadec.py
 assets/*
 !assets/demo.mp4
 !assets/playground.jpg
+
+scripts/mcp-publisher.exe
