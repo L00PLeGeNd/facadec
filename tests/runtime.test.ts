@@ -58,25 +58,71 @@ describe("ToolcRuntime", () => {
 
     const search = runtime.search("Find and read the repository README file.");
     expect(search.matches[0]?.id).toBe("filesystem.read_file");
+    expect(search.matches[0]?.surfaceId).toBe(search.surface.surfaceId);
     expect(search.matches.map((match) => match.id)).not.toContain("calendar.find_free_slot");
 
-    const described = runtime.describe("filesystem.read_file#compiled");
+    const compiledId = search.matches[0]!.compiledId;
+    const described = runtime.describe(compiledId, search.surface.surfaceId);
     expect(described.kind).toBe("compiled");
     if (described.kind === "compiled") {
       expect(described.underlying[0]?.id).toBe("filesystem.read_file");
+      expect(described.surfaceId).toBe(search.surface.surfaceId);
       expect(described.tool.inputSchema).toMatchObject({
         properties: { path: { type: "string" } }
       });
     }
 
-    const called = await runtime.call("filesystem.read_file#compiled", { path: "README.md" });
+    const called = await runtime.call(compiledId, { path: "README.md" }, search.surface.surfaceId);
     expect(called.resolvedToolId).toBe("filesystem.read_file");
     expect(called.mode).toBe("mock");
     expect(called.provenance.serverId).toBe("filesystem");
+    expect(called.provenance.surfaceId).toBe(search.surface.surfaceId);
     expect(called.result.mock).toBe(true);
     if (called.result.mock) {
       expect(called.result.echo).toEqual({ path: "README.md" });
     }
+
+    // Legacy `#compiled` alias still resolves against the matching surface.
+    const legacy = runtime.describe("filesystem.read_file#compiled", search.surface.surfaceId);
+    expect(legacy.kind).toBe("compiled");
+  });
+
+  it("keeps earlier search surfaces intact under concurrent searches", async () => {
+    const runtime = new ToolcRuntime(catalog);
+
+    const first = runtime.search("Find and read the repository README file.");
+    const second = runtime.search("search github issues for MCP bugs");
+
+    expect(first.surface.surfaceId).not.toBe(second.surface.surfaceId);
+    expect(runtime.getSurface(first.surface.surfaceId).tools[0]?.underlyingToolIds[0]).toBe(
+      "filesystem.read_file"
+    );
+    expect(runtime.getSurface(second.surface.surfaceId).tools[0]?.underlyingToolIds[0]).toBe(
+      "github.search_issues"
+    );
+
+    const fromFirst = await runtime.call(
+      first.matches[0]!.compiledId,
+      { path: "README.md" },
+      first.surface.surfaceId
+    );
+    const fromSecond = await runtime.call(
+      second.matches[0]!.compiledId,
+      { query: "MCP" },
+      second.surface.surfaceId
+    );
+
+    expect(fromFirst.resolvedToolId).toBe("filesystem.read_file");
+    expect(fromSecond.resolvedToolId).toBe("github.search_issues");
+  });
+
+  it("rejects call_tool arguments that violate the underlying schema", async () => {
+    const runtime = new ToolcRuntime(catalog);
+    const search = runtime.search("Find and read the repository README file.");
+
+    await expect(
+      runtime.call(search.matches[0]!.compiledId, {}, search.surface.surfaceId)
+    ).rejects.toThrow(/Invalid arguments for filesystem\.read_file/);
   });
 
   it("handles MCP-shaped tools/list and tools/call requests", async () => {

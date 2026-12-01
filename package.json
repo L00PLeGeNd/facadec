@@ -1,18 +1,23 @@
 {
   "name": "facadec",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Facade Compiler for MCP: compile fat tool catalogs into search_tools, describe_tool, and call_tool.",
   "type": "module",
   "bin": {
-    "facadec": "./dist/cli.js"
+    "facadec": "bin/facadec.js"
   },
   "main": "./dist/cli.js",
   "files": [
+    "bin",
     "dist",
     "examples",
     "bench",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "COMPATIBILITY.md",
+    "FEEDBACK.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -20,12 +25,21 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "benchmark": "tsx src/cli.ts benchmark --config examples/config.example.json --tasks bench/tasks/example-tasks.json",
+    "benchmark:compare": "tsx src/cli.ts compare --synthetic 220 --runs 3 --out bench/results/comparison-latest.md",
+    "retrieve:eval": "tsx src/cli.ts retrieve-eval --tools 220",
     "serve": "tsx src/cli.ts serve --config examples/config.example.json --demo \"Find and read the repository README file.\"",
     "serve:mcp": "tsx src/cli.ts serve --config examples/config.example.json",
     "collect:live": "tsx src/cli.ts collect --config examples/config.live.example.json --live",
     "serve:live": "tsx src/cli.ts serve --config examples/config.live.example.json --live --demo \"echo a message back to the caller\"",
+    "serve:multi": "tsx src/cli.ts serve --config examples/config.multi.live.example.json --live --demo \"list notes in the notes store\"",
+    "collect:multi": "tsx src/cli.ts collect --config examples/config.multi.live.example.json --live",
+    "collect:real": "tsx src/cli.ts collect --config examples/config.real.mcp.json --live",
+    "serve:real": "tsx src/cli.ts serve --config examples/config.real.mcp.json --live --demo \"list files in the sandbox directory\"",
+    "demo:onboarding": "python scripts/render_onboarding_demo.py",
     "lint": "tsc -p tsconfig.eslint.json --noEmit",
-    "prepublishOnly": "npm run lint && npm run test && npm run build",
+    "audit": "npm audit --omit=dev --audit-level=critical --registry=https://registry.npmjs.org",
+    "quickstart": "node scripts/quickstart-check.mjs",
+    "prepublishOnly": "npm run lint && npm run test && npm run audit && npm run build",
     "verify:cursor": "node scripts/verify-cursor-mcp.mjs",
     "web:dev": "vite --config web/vite.config.ts",
     "web:build": "vite build --config web/vite.config.ts",
@@ -56,6 +70,7 @@
   "homepage": "https://l00plegend.github.io/facadec/",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "gpt-tokenizer": "^4.1.2",
     "zod": "^3.24.1"
   },
   "devDependencies": {
@@ -63,7 +78,7 @@
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vite": "^6.4.6",
-    "vitest": "^2.1.8"
+    "vitest": "^3.2.7"
   },
   "mcpName": "io.github.L00PLeGeNd/facadec"
 }

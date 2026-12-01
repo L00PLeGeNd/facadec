@@ -1,0 +1,21 @@
+# Keep the published tarball lean; package.json "files" is the allowlist.
+# This file blocks accidental extras if "files" is widened later.
+
+node_modules/
+.git/
+.github/
+web/
+assets/
+docs/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+项目计划书.md
+scripts/mcp-publisher.exe
+scripts/_*.py
+tests/
+src/
+tsconfig*.json
+vitest.config.*
+vite.config.*

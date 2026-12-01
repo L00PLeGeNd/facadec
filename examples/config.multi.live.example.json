@@ -1,0 +1,18 @@
+{
+  "servers": [
+    {
+      "id": "echo",
+      "transport": "stdio",
+      "description": "Echo and arithmetic upstream used for live call demos.",
+      "command": "npx",
+      "args": ["tsx", "examples/upstream/echo-mcp.ts"]
+    },
+    {
+      "id": "notes",
+      "transport": "stdio",
+      "description": "Tiny notes store upstream for multi-server discovery demos.",
+      "command": "npx",
+      "args": ["tsx", "examples/upstream/notes-mcp.ts"]
+    }
+  ]
+}

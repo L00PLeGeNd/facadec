@@ -4,7 +4,7 @@ export function consolidateTools(tools: CompiledTool[]): CompiledFamily[] {
   const grouped = new Map<string, CompiledTool[]>();
 
   for (const tool of tools) {
-    const familyKey = tool.id.split(".")[0] ?? "misc";
+    const familyKey = familyKeyFor(tool);
     const current = grouped.get(familyKey) ?? [];
     current.push(tool);
     grouped.set(familyKey, current);
@@ -16,6 +16,14 @@ export function consolidateTools(tools: CompiledTool[]): CompiledFamily[] {
     description: buildFamilyDescription(familyKey, familyTools),
     toolIds: familyTools.map((tool) => tool.id)
   }));
+}
+
+function familyKeyFor(tool: CompiledTool): string {
+  const underlying = tool.underlyingToolIds[0];
+  if (underlying?.includes(".")) {
+    return underlying.split(".")[0] ?? "misc";
+  }
+  return tool.id.split(".")[0] ?? "misc";
 }
 
 function buildFamilyDescription(familyKey: string, tools: CompiledTool[]): string {

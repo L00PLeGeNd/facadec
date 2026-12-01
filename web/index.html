@@ -24,14 +24,15 @@
       <a class="mark" href="#stage">facadec</a>
       <nav class="nav">
         <a href="https://github.com/L00PLeGeNd/facadec">GitHub</a>
-        <a href="https://github.com/L00PLeGeNd/facadec#use-with-cursor">Cursor</a>
+        <a href="https://www.npmjs.com/package/facadec">npm</a>
+        <a href="#compare">Compare</a>
         <a href="#verify">Verify</a>
       </nav>
     </header>
 
     <main>
       <section class="hero" id="stage">
-        <p class="kicker enter" style="--d: 0.05s">Facade Compiler for MCP</p>
+        <p class="kicker enter" style="--d: 0.05s">Facade Compiler for MCP · v0.2.0</p>
         <h1 class="brand enter" style="--d: 0.12s">facadec</h1>
         <p class="lede enter" style="--d: 0.22s">
           Agents drown in tool schemas. facadec compiles a fat MCP catalog into three tools:
@@ -57,13 +58,15 @@
         </form>
 
         <div class="ratio enter" style="--d: 0.42s" aria-live="polite">
-          <p class="ratio__num" id="ratio-num">11.0×</p>
-          <p class="ratio__cap" id="ratio-cap">token surface · 42 tools → 3 · 2174 → 198</p>
+          <p class="ratio__num" id="ratio-num">—</p>
+          <p class="ratio__cap" id="ratio-cap">measuring with gpt-tokenizer…</p>
         </div>
 
         <figure class="demo enter" style="--d: 0.48s">
           <video src="./demo.mp4" controls autoplay muted loop playsinline preload="metadata"></video>
-          <figcaption>Continuous terminal run: verify + compile facade.</figcaption>
+          <figcaption>
+            Real MCP onboarding: filesystem + memory + everything → three-tool host surface.
+          </figcaption>
         </figure>
       </section>
 
@@ -93,50 +96,63 @@
         <div>
           <h2>Why</h2>
           <p>
-            MCP makes tool wiring easy. It also makes tool surfaces fat. Forty schemas look fine in a
+            MCP makes tool wiring easy. It also makes tool surfaces fat. Dozens of schemas look fine in a
             demo and expensive in a real agent loop: more tokens, more sibling confusion, worse
-            selection. facadec treats that as a compiler problem—shrink the interface the model sees,
-            keep the upstream tools reachable.
+            selection. facadec treats that as a compiler + runtime problem—shrink the interface the model
+            sees, validate calls, keep upstream tools reachable.
           </p>
         </div>
         <div>
           <h2>Pipeline</h2>
-          <pre class="pipe">collect → select → rewrite → consolidate → facade → serve</pre>
+          <pre class="pipe">collect → normalize → select → rewrite → dedupe → facade → serve</pre>
           <p>
-            Selection ranks by domain and action. Rewrite cuts ambiguity. Consolidation groups near
-            duplicates. The facade is always the same three meta-tools, served over MCP stdio for
-            Cursor and other hosts.
+            Default retrieval is hybrid (BM25 + rules/schema). The host always gets the same three
+            meta-tools over MCP stdio—for Cursor and other clients.
           </p>
         </div>
+      </section>
+
+      <section class="proof" id="compare">
+        <h2>Measured compare</h2>
+        <p>
+          Synthetic <span class="mono">220</span> tools · <span class="mono">12</span> tasks ·
+          <span class="mono">gpt-tokenizer</span>. Full path = exposure + discovery + describe + call.
+        </p>
+        <pre class="code">raw MCP          ~13411 tokens · hit 100%
+lazy loading     ~404 tokens
+facadec rules    ~649 tokens
+facadec hybrid   ~711 tokens
+
+npm run benchmark:compare</pre>
       </section>
 
       <section class="proof" id="verify">
         <h2>Verify in Cursor</h2>
         <p>
-          Wire <span class="mono">facadec</span> into <span class="mono">~/.cursor/mcp.json</span>, then run
-          <span class="mono">npm run verify:cursor</span>. Host surface stays three tools:
-          <span class="mono">search_tools</span>,
-          <span class="mono">describe_tool</span>,
-          <span class="mono">call_tool</span>.
+          <span class="mono">npm i -g facadec</span>, wire
+          <span class="mono">examples/mcp.cursor.npm.json</span> or the real multi-server template, then
+          run <span class="mono">npm run verify:cursor</span>. Host surface stays three tools.
         </p>
         <pre class="code">tools/list: call_tool, describe_tool, search_tools
-search_tools: hit filesystem.read_file
+search_tools: hit filesystem…
 describe_tool: schema ok
-call_tool: mock dispatch ok
+call_tool: live/mock dispatch ok
 Cursor-equivalent MCP handshake: PASS</pre>
       </section>
 
       <section class="get">
         <h2>Get it</h2>
-        <pre class="code">npm install
-npm run benchmark
-npm run verify:cursor</pre>
+        <pre class="code">npm i -g facadec
+facadec serve --config examples/config.real.mcp.json --live
+npm run benchmark:compare</pre>
         <p>
+          <a href="https://www.npmjs.com/package/facadec">npm</a>
+          ·
           <a href="https://github.com/L00PLeGeNd/facadec">Source</a>
           ·
-          <a href="https://github.com/L00PLeGeNd/facadec#use-with-cursor">Wire into Cursor</a>
+          <a href="https://github.com/L00PLeGeNd/facadec/blob/master/FEEDBACK.md">Tester feedback</a>
           ·
-          <a href="https://github.com/L00PLeGeNd/facadec/actions">CI</a>
+          <a href="https://github.com/L00PLeGeNd/facadec/issues">Ask to test</a>
         </p>
       </section>
     </main>

@@ -38,8 +38,45 @@ describe("compileCatalog", () => {
     ]);
   });
 
-  it("produces compiled tool ids", () => {
+  it("produces surface-scoped compiled tool ids", () => {
+    const compiled = compileCatalog("search github issues for MCP context problems", catalog, {
+      limit: 2,
+      surfaceId: "s_fixed"
+    });
+    expect(compiled.surfaceId).toBe("s_fixed");
+    expect(compiled.tools[0]?.id).toBe("github.search_issues#s_fixed");
+  });
+
+  it("reuses preselected tools without selecting again", () => {
+    const selected = [
+      {
+        ...catalog[0]!,
+        score: 99,
+        scoreBreakdown: { name: 10, description: 10, server: 0 }
+      }
+    ];
+    const compiled = compileCatalog("ignored query about github", catalog, {
+      limit: 2,
+      selected,
+      surfaceId: "s_pre"
+    });
+    expect(compiled.tools).toHaveLength(1);
+    expect(compiled.tools[0]?.name).toBe("read_file");
+    expect(compiled.tools[0]?.id).toBe("filesystem.read_file#s_pre");
+  });
+
+  it("emits passTrace for the compile pipeline", () => {
     const compiled = compileCatalog("search github issues for MCP context problems", catalog, 2);
-    expect(compiled.tools[0]?.id).toBe("github.search_issues#compiled");
+    expect(compiled.passTrace?.map((pass) => pass.pass)).toEqual([
+      "normalize",
+      "validate",
+      "analyze",
+      "select",
+      "rewrite",
+      "deduplicate",
+      "consolidate",
+      "generate"
+    ]);
+    expect(compiled.tools[0]?.stableId).toMatch(/^st_[a-f0-9]{12}$/);
   });
 });

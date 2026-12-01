@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "facadec": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "src/cli.ts",
+        "serve",
+        "--config",
+        "examples/config.real.mcp.json",
+        "--live"
+      ],
+      "cwd": "/absolute/path/to/facadec"
+    }
+  }
+}

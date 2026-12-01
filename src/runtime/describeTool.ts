@@ -1,3 +1,5 @@
+import { findCompiledTool } from "./resolveCompiled.js";
+
 import type { CatalogTool, CompiledSurface, FacadeTool } from "../types.js";
 
 export type DescribeToolResult =
@@ -9,11 +11,13 @@ export type DescribeToolResult =
       kind: "compiled";
       tool: CompiledSurface["tools"][number];
       underlying: CatalogTool[];
+      surfaceId: string;
     }
   | {
       kind: "family";
       family: CompiledSurface["families"][number];
       tools: CompiledSurface["tools"];
+      surfaceId: string;
     }
   | {
       kind: "raw";
@@ -35,17 +39,15 @@ export function describeTool(
   const family = surface.families.find((item) => item.id === id || item.name === id);
   if (family) {
     const tools = surface.tools.filter((tool) => family.toolIds.includes(tool.id));
-    return { kind: "family", family, tools };
+    return { kind: "family", family, tools, surfaceId: surface.surfaceId };
   }
 
-  const compiled = surface.tools.find(
-    (tool) => tool.id === id || tool.name === id || tool.id === `${id}#compiled`
-  );
+  const compiled = findCompiledTool(surface, id);
   if (compiled) {
     const underlying = compiled.underlyingToolIds
       .map((toolId) => catalog.find((tool) => tool.id === toolId))
       .filter((tool): tool is CatalogTool => Boolean(tool));
-    return { kind: "compiled", tool: compiled, underlying };
+    return { kind: "compiled", tool: compiled, underlying, surfaceId: surface.surfaceId };
   }
 
   const raw =

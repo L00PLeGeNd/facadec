@@ -15,6 +15,7 @@ const families: CompiledFamily[] = [
 const tools: CompiledTool[] = [
   {
     id: "github.search_issues#compiled",
+    stableId: "st_github_search",
     name: "search_issues",
     description: "search issues",
     underlyingToolIds: ["github.search_issues"],

@@ -23,11 +23,16 @@ export function generateFacadeTools(families: CompiledFamily[], tools: CompiledT
     {
       id: "meta.describe_tool",
       name: "describe_tool",
-      description: "Expand one compiled tool or family into its full schema and provenance details.",
+      description:
+        "Expand one compiled tool or family into its full schema and provenance details. Pass surfaceId from search_tools when available.",
       inputSchema: {
         type: "object",
         properties: {
-          id: { type: "string" }
+          id: { type: "string" },
+          surfaceId: {
+            type: "string",
+            description: "Compiled surface id returned by search_tools for this match."
+          }
         },
         required: ["id"]
       },
@@ -37,12 +42,17 @@ export function generateFacadeTools(families: CompiledFamily[], tools: CompiledT
     {
       id: "meta.call_tool",
       name: "call_tool",
-      description: "Call the selected compiled tool and dispatch the request to its underlying raw tool.",
+      description:
+        "Call the selected compiled tool and dispatch the request to its underlying raw tool. Pass surfaceId from search_tools when available.",
       inputSchema: {
         type: "object",
         properties: {
           id: { type: "string" },
-          arguments: { type: "object" }
+          arguments: { type: "object" },
+          surfaceId: {
+            type: "string",
+            description: "Compiled surface id returned by search_tools for this match."
+          }
         },
         required: ["id", "arguments"]
       },

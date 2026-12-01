@@ -6,6 +6,7 @@ import type { CompiledTool } from "../src/types.js";
 const tools: CompiledTool[] = [
   {
     id: "github.search_issues#compiled",
+    stableId: "st_github_search",
     name: "search_issues",
     description: "search issues",
     underlyingToolIds: ["github.search_issues"],
@@ -18,6 +19,7 @@ const tools: CompiledTool[] = [
   },
   {
     id: "github.get_pull_request#compiled",
+    stableId: "st_github_pr",
     name: "get_pull_request",
     description: "get pull request",
     underlyingToolIds: ["github.get_pull_request"],
@@ -30,6 +32,7 @@ const tools: CompiledTool[] = [
   },
   {
     id: "filesystem.read_file#compiled",
+    stableId: "st_fs_read",
     name: "read_file",
     description: "read file",
     underlyingToolIds: ["filesystem.read_file"],

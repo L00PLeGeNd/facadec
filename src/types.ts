@@ -32,6 +32,8 @@ export interface CatalogTool {
 
 export interface CompiledTool {
   id: ToolId;
+  /** Content-addressed id stable across surfaces for the same underlying tool. */
+  stableId: string;
   name: string;
   description: string;
   underlyingToolIds: ToolId[];
@@ -40,6 +42,9 @@ export interface CompiledTool {
     rawDescription: string;
     rewriteReason: string;
     selectedForQuery: string;
+    capabilities?: string[];
+    dedupedFrom?: ToolId[];
+    passNotes?: string[];
   };
 }
 
@@ -74,13 +79,30 @@ export interface BenchmarkTask {
   expectedToolNames: string[];
 }
 
+export interface CompileDiagnostic {
+  pass: string;
+  level: "info" | "warn" | "error";
+  message: string;
+  toolId?: ToolId;
+}
+
+export interface CompilePassTrace {
+  pass: string;
+  inputCount: number;
+  outputCount: number;
+  notes?: string[];
+}
+
 export interface CompiledSurface {
+  surfaceId: string;
   query: string;
   rawToolCount: number;
   selectedToolCount: number;
   tools: CompiledTool[];
   families: CompiledFamily[];
   facadeTools: FacadeTool[];
+  diagnostics?: CompileDiagnostic[];
+  passTrace?: CompilePassTrace[];
 }
 
 export interface BenchmarkTaskResult {

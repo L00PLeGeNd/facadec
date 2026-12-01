@@ -10,7 +10,7 @@
 
 `search_tools` · `describe_tool` · `call_tool`
 
-**[Live playground](https://l00plegend.github.io/facadec/)** · [Verify in Cursor](#verify-in-cursor) · [Glama listing](https://glama.ai/mcp/servers/L00PLeGeNd/facadec)
+**[Live playground](https://l00plegend.github.io/facadec/)** · [Verify in Cursor](#verify-in-cursor) · [Security](SECURITY.md) · [Feedback](FEEDBACK.md)
 
 ![facadec playground](assets/playground.jpg)
 
@@ -22,48 +22,71 @@
 
 ```bash
 npm i -g facadec
+facadec --help
 ```
 
-Or run from the repo:
+From source:
 
 ```bash
 git clone https://github.com/L00PLeGeNd/facadec.git
 cd facadec
 npm install
 npm run build
+npm run quickstart
 ```
 
-Quick check:
+## 60-second Cursor path
+
+1. Install globally or clone the repo.
+2. Copy [`examples/mcp.cursor.npm.json`](examples/mcp.cursor.npm.json) (global) or [`examples/mcp.cursor.json`](examples/mcp.cursor.json) (clone).
+3. Replace the absolute config path / `cwd`.
+4. Restart MCP in Cursor and confirm the host lists exactly three tools.
+5. Ask the agent to search for a file/read task, then call through the facade.
+
+Prove the handshake without Cursor UI:
 
 ```bash
-npm run benchmark
 npm run verify:cursor
 ```
 
 ## The pitch
 
-Modern agents keep wiring more MCP servers. Each server dumps more schemas into the prompt. Past a handful of tools the model pays for:
+Modern agents keep wiring more MCP servers. Each server dumps more schemas into the prompt. Past a handful of tools the model pays for token bloat, sibling-tool confusion, and brittle selection.
 
-- token bloat before the task starts
-- sibling-tool confusion (`search_issues` vs `search_code` vs `search_docs`)
-- brittle selection that looks fine in demos and fails under real catalogs
+`facadec` treats that as a **compiler + runtime** problem:
 
-`facadec` treats that as a **compiler problem**, not a prompt-engineering problem. It collects upstream tools, selects for the task, rewrites descriptions, consolidates near-duplicates, and emits a stable three-tool facade. The host only ever lists those three. Under the hood, calls still reach the original tools.
+- discover tools without exposing the whole catalog
+- validate arguments and gate dangerous calls
+- measure raw vs lazy vs facade cost with a real tokenizer
 
-## Before / after
+## Measured comparison (reproducible)
 
-Example catalog: `examples/config.example.json` · tasks: `bench/tasks/example-tasks.json`
+Synthetic catalog **220 tools**, **12 tasks**, **3 runs**, tokenizer `gpt-tokenizer/cl100k_base`.
 
-| Mode | Tools exposed | Token estimate | Hit rate |
+| Arm | Hit rate | Full-path tokens (mean) | Exec success |
 | --- | --- | --- | --- |
-| Raw | 42 | 2174 | 8/8 |
-| Compiled | 3 meta-tools | 198 | 8/8 |
+| Raw MCP | 100% | ~13411 | 100% |
+| Lazy loading | 100% | ~404 | 100% |
+| facadec rules | 100% | ~649 | 100% |
+| facadec hybrid | 100% | ~711 | 100% |
 
-**11.0x** smaller tool surface on the example suite, with the same 8/8 hit rate.
+Full-path tokens = exposure + discovery + describe + call. Reproduce:
+
+```bash
+npm run benchmark:compare
+```
+
+Latest checked-in report: [`bench/results/comparison-latest.md`](bench/results/comparison-latest.md).
+
+### Demo-suite snapshot (example config)
+
+Offline mock catalog in `examples/config.example.json` + `bench/tasks/example-tasks.json` (smaller illustrative suite):
 
 ```bash
 npm run benchmark
 ```
+
+Numbers from that command are **measured with gpt-tokenizer**, not char/4 estimates. Treat README tables that cite older “2174 → 198” figures as historical demo narrative unless you re-run locally.
 
 ## Architecture
 
@@ -74,7 +97,8 @@ npm run benchmark
      collect ──► canonical catalog
          │
          ▼
- select → rewrite → consolidate → facade
+ normalize → validate → analyze → select
+   → rewrite → deduplicate → consolidate → generate
          │
          ▼
  search_tools / describe_tool / call_tool
@@ -83,140 +107,52 @@ npm run benchmark
    Cursor / any MCP host
 ```
 
-| Stage | Job |
-| --- | --- |
-| Collect | Pull tools from mocks or live MCP (`stdio` / `http` / `sse`) |
-| Select | Rank by domain + action for the current query |
-| Rewrite | Shorten and disambiguate descriptions |
-| Consolidate | Group near-duplicates into families |
-| Facade | Always expose the same three meta-tools |
-| Serve | MCP stdio runtime with optional live `call_tool` forwarding |
-| Benchmark | Raw vs compiled tokens and hit rate |
+Default retrieval is **hybrid** (BM25 recall + rules/schema rerank). Runtime keeps per-search surfaces, schema checks, timeouts, and permission gates.
 
-## Verify in Cursor
+## Examples
 
-Host surface is always three tools. Prove it locally:
+See [`examples/README.md`](examples/README.md).
 
 ```bash
-npm run verify:cursor
-```
-
-Expected:
-
-```text
-tools/list: call_tool, describe_tool, search_tools
-search_tools: hit filesystem.read_file
-describe_tool: schema ok
-call_tool: mock dispatch ok
-Cursor-equivalent MCP handshake: PASS
-```
-
-## Use with Cursor
-
-From a clone (set `cwd` to this repo):
-
-```json
-{
-  "mcpServers": {
-    "facadec": {
-      "command": "npx",
-      "args": [
-        "tsx",
-        "src/cli.ts",
-        "serve",
-        "--config",
-        "examples/config.example.json"
-      ],
-      "cwd": "/absolute/path/to/facadec"
-    }
-  }
-}
-```
-
-Or after `npm i -g facadec`, point `command` at `facadec` and keep the same `serve --config ...` args.
-
-Template: [`examples/mcp.cursor.json`](examples/mcp.cursor.json).
-
-## Quick start
-
-```bash
-npm install
-npm run benchmark
+# offline mock facade
 npm run serve
-npm run web:dev
-```
 
-Compile one query:
-
-```bash
-npx tsx src/cli.ts compile --config examples/config.example.json --query "Find and read the repository README file."
-```
-
-Live upstream collect + call:
-
-```bash
-npm run collect:live
+# live echo upstream
 npm run serve:live
+
+# live multi-server (echo + notes)
+npm run serve:multi
+
+# real official MCPs: filesystem + memory + everything
+npm run collect:real
+npm run serve:real
 ```
+
+Public tester ask + copy/paste posts: [`OUTREACH.md`](OUTREACH.md) · feedback form: [`FEEDBACK.md`](FEEDBACK.md).
 
 ## CLI
 
 ```bash
-facadec collect   --config <path> [--live]
-facadec compile   --config <path> --query <text> [--limit <n>] [--live]
-facadec serve     --config <path> [--query <seed>] [--demo <query>] [--jsonl] [--live]
-facadec benchmark --config <path> --tasks <path> [--limit <n>] [--live]
+facadec collect        --config <path> [--live]
+facadec compile        --config <path> --query <text> [--limit <n>] [--live]
+facadec serve          --config <path> [--query <seed>] [--demo <query>] [--jsonl] [--live]
+facadec benchmark      --config <path> --tasks <path> [--limit <n>] [--live]
+facadec compare        (--config <path> --tasks <path> | --synthetic [n]) [--runs <n>] [--out <path>] [--json]
+facadec retrieve-eval  [--tools <n>] [--limit <k>]
 ```
-
-- `mockTools` keep demos offline by default
-- `--live` collects from real MCP servers and forwards `call_tool`
-- `serve` defaults to MCP stdio
-- `--demo` prints a one-shot search → describe → call walkthrough
 
 ## Not another router
 
-Routers and lazy loaders stop at retrieval. `facadec` compiles the interface:
+Routers and lazy loaders stop at retrieval. `facadec` compiles the interface, runs a tool runtime, and publishes comparable costs. If your agent only has a few tiny tools, skip it. If the catalog grows faster than the context window, this is the layer.
 
-- rewrites descriptions
-- merges duplicate families
-- emits facade tools
-- measures the before/after tradeoff
+## Tester call
 
-If your agent only has a few tiny tools, skip it. If the catalog is growing faster than the context window, this is the layer.
-
-## Who this is for
-
-- MCP-heavy agent builders
-- framework authors shipping multi-server defaults
-- local-model setups where every tool token hurts
-- teams that need a publishable raw-vs-compiled report, not vibes
-
-## Layout
-
-```text
-src/
-  catalog/     collect + normalize
-  compile/     select → rewrite → consolidate → facade
-  runtime/     MCP server + upstream pool
-  benchmark/   raw vs compiled reports
-web/           live playground (GitHub Pages)
-examples/      mock catalog, live echo, Cursor config
-bench/tasks/   example suite
-tests/
-.github/       CI + Pages
-```
+If you install and wire this into a real agent host, please file feedback with [`FEEDBACK.md`](FEEDBACK.md). Five to ten honest install→task reports matter more than stars.
 
 ## Status
 
-MVP is end-to-end and public:
-
-- collect from mocks or live MCP
-- compile with clean selection
-- serve three meta-tools over MCP stdio
-- forward live `call_tool` to upstream servers
-- playground + continuous terminal demo + CI
-- publishable numbers: **42 → 3 tools, 11.0x, 8/8**
+`0.2.0` focuses on proving the core loop—reliable discovery, execution, and evaluation—not expanding into a full agent framework.
 
 ## License
 
-MIT
+MIT · [Security policy](SECURITY.md) · [Compatibility](COMPATIBILITY.md) · [Changelog](CHANGELOG.md)

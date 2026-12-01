@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "facadec": {
+      "command": "facadec",
+      "args": [
+        "serve",
+        "--config",
+        "/absolute/path/to/facadec/examples/config.example.json"
+      ]
+    }
+  }
+}

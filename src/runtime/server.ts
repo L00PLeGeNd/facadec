@@ -64,6 +64,7 @@ export async function invokeMetaTool(
       const result = runtime.search(query, limit);
       return {
         query: result.query,
+        surfaceId: result.surface.surfaceId,
         matchCount: result.matches.length,
         matches: result.matches,
         selectedToolCount: result.surface.selectedToolCount,
@@ -72,15 +73,17 @@ export async function invokeMetaTool(
     }
     case "describe_tool": {
       const id = requireString(args, "id");
-      return runtime.describe(id);
+      const surfaceId = optionalString(args, "surfaceId");
+      return runtime.describe(id, surfaceId);
     }
     case "call_tool": {
       const id = requireString(args, "id");
+      const surfaceId = optionalString(args, "surfaceId");
       const callArgs =
         args.arguments && typeof args.arguments === "object" && !Array.isArray(args.arguments)
           ? (args.arguments as Record<string, unknown>)
           : {};
-      return runtime.call(id, callArgs);
+      return runtime.call(id, callArgs, surfaceId);
     }
     default:
       throw new Error(`Unknown meta-tool: ${name}`);
@@ -91,6 +94,17 @@ function requireString(args: Record<string, unknown>, key: string): string {
   const value = args[key];
   if (typeof value !== "string" || value.trim().length === 0) {
     throw new Error(`Missing string argument: ${key}`);
+  }
+  return value;
+}
+
+function optionalString(args: Record<string, unknown>, key: string): string | undefined {
+  const value = args[key];
+  if (value === undefined || value === null) {
+    return undefined;
+  }
+  if (typeof value !== "string" || value.trim().length === 0) {
+    throw new Error(`Invalid string argument: ${key}`);
   }
   return value;
 }

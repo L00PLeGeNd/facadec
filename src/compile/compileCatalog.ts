@@ -1,22 +1,21 @@
-import { consolidateTools } from "./passes/consolidate.js";
-import { generateFacadeTools } from "./passes/facade.js";
-import { rewriteTools } from "./passes/rewrite.js";
-import { selectTools } from "./passes/select.js";
+import { runCompilePipeline, type RunCompilePipelineOptions } from "./pipeline/runPipeline.js";
 
-import type { CatalogTool, CompiledSurface } from "../types.js";
+import type { CatalogTool, CompiledSurface, RankedTool } from "../types.js";
 
-export function compileCatalog(query: string, catalog: CatalogTool[], limit = 5): CompiledSurface {
-  const selected = selectTools(query, catalog, limit);
-  const tools = rewriteTools(query, selected);
-  const families = consolidateTools(tools);
-  const facadeTools = generateFacadeTools(families, tools);
+export interface CompileCatalogOptions extends RunCompilePipelineOptions {
+  limit?: number;
+  /** When provided, skip selectTools and compile these ranked tools. */
+  selected?: RankedTool[];
+  surfaceId?: string;
+}
 
-  return {
-    query,
-    rawToolCount: catalog.length,
-    selectedToolCount: selected.length,
-    tools,
-    families,
-    facadeTools
-  };
+export function compileCatalog(
+  query: string,
+  catalog: CatalogTool[],
+  limitOrOptions: number | CompileCatalogOptions = 5
+): CompiledSurface {
+  const options: CompileCatalogOptions =
+    typeof limitOrOptions === "number" ? { limit: limitOrOptions } : limitOrOptions;
+
+  return runCompilePipeline(query, catalog, options);
 }

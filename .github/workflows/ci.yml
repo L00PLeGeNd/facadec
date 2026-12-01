@@ -32,5 +32,14 @@ jobs:
       - name: Benchmark
         run: npm run benchmark
 
+      - name: Compare benchmark
+        run: npm run benchmark:compare
+
+      - name: Audit
+        run: npm run audit
+
       - name: Build
         run: npm run build
+
+      - name: Quickstart
+        run: npm run quickstart

@@ -1,8 +1,16 @@
+import { stableToolId } from "../stableId.js";
+import { compiledToolId } from "../surfaceId.js";
+
 import type { CompiledTool, RankedTool } from "../../types.js";
 
-export function rewriteTools(query: string, tools: RankedTool[]): CompiledTool[] {
+export function rewriteTools(
+  query: string,
+  tools: RankedTool[],
+  surfaceId: string
+): CompiledTool[] {
   return tools.map((tool) => ({
-    id: `${tool.id}#compiled`,
+    id: compiledToolId(tool.id, surfaceId),
+    stableId: stableToolId(tool),
     name: tool.name,
     description: buildCompiledDescription(tool),
     underlyingToolIds: [tool.id],

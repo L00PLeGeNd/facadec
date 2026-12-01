@@ -1,0 +1,29 @@
+{
+  "servers": [
+    {
+      "id": "filesystem",
+      "transport": "stdio",
+      "description": "Official filesystem MCP scoped to the local sandbox directory.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "N:/NoteGlass/.facadec-sandbox"
+      ]
+    },
+    {
+      "id": "memory",
+      "transport": "stdio",
+      "description": "Official knowledge-graph memory MCP server.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"]
+    },
+    {
+      "id": "everything",
+      "transport": "stdio",
+      "description": "Official everything MCP server — a dense multi-tool surface for facade demos.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-everything"]
+    }
+  ]
+}
