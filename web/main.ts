@@ -3,16 +3,20 @@ import exampleTasks from "../bench/tasks/example-tasks.json";
 import { normalizeTool } from "../src/catalog/normalizeTool.js";
 import { compileCatalog } from "../src/compile/compileCatalog.js";
 import { selectTools } from "../src/compile/passes/select.js";
-import {
-  estimateCompiledSurfaceTokens,
-  estimateRawCatalogTokens
-} from "../src/benchmark/tokens.js";
+import { estimateJsonTokens } from "./tokensLite.js";
 import type { CatalogTool, CompilerConfig } from "../src/types.js";
 
 const PRESET_QUERIES = (exampleTasks as Array<{ query: string }>).slice(0, 4).map((task) => task.query);
 
 const catalog = buildCatalog(exampleConfig as CompilerConfig);
-const rawTokenEstimate = estimateRawCatalogTokens(catalog);
+const rawTokenEstimate = estimateJsonTokens(
+  catalog.map((tool) => ({
+    id: tool.id,
+    name: tool.name,
+    description: tool.description,
+    inputSchema: tool.inputSchema
+  }))
+);
 
 const form = document.querySelector<HTMLFormElement>("#compile-form")!;
 const input = document.querySelector<HTMLInputElement>("#query-input")!;
@@ -72,12 +76,19 @@ function runCompile(query: string): void {
 
   const ranked = selectTools(q, catalog, 5);
   const compiled = compileCatalog(q, catalog, 5);
-  const compiledTokens = estimateCompiledSurfaceTokens(compiled);
+  const compiledTokens = estimateJsonTokens(
+    compiled.facadeTools.map((tool) => ({
+      id: tool.id,
+      name: tool.name,
+      description: tool.description,
+      inputSchema: tool.inputSchema
+    }))
+  );
   const ratio = (rawTokenEstimate / Math.max(compiledTokens, 1)).toFixed(1);
   const topIds = new Set(ranked.map((tool) => tool.id));
 
   ratioNum.textContent = `${ratio}×`;
-  ratioCap.textContent = `token surface · ${catalog.length} tools → ${compiled.facadeTools.length} · ${rawTokenEstimate} → ${compiledTokens}`;
+  ratioCap.textContent = `est. token surface · ${catalog.length} → ${compiled.facadeTools.length} tools · ${rawTokenEstimate} → ${compiledTokens} tok`;
   rawStat.textContent = `${catalog.length} tools · ${rawTokenEstimate} tok`;
   compiledStat.textContent = `${compiled.facadeTools.length} tools · ${compiledTokens} tok`;
 

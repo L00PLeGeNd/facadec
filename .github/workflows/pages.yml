@@ -32,6 +32,8 @@ jobs:
 
       - name: Build playground
         run: npm run web:build
+        env:
+          VITE_BASE: /facadec/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

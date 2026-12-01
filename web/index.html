@@ -6,7 +6,7 @@
     <title>facadec — Facade Compiler for MCP</title>
     <meta
       name="description"
-      content="facadec compiles large MCP tool catalogs into search_tools, describe_tool, and call_tool. Live before/after playground."
+      content="facadec compiles large MCP tool catalogs into search_tools, describe_tool, and call_tool."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -23,10 +23,11 @@
     <header class="top">
       <a class="mark" href="#stage">facadec</a>
       <nav class="nav">
+        <a href="#playground">Playground</a>
+        <a href="#compare">Compare</a>
+        <a href="#local">Local</a>
         <a href="https://github.com/L00PLeGeNd/facadec">GitHub</a>
         <a href="https://www.npmjs.com/package/facadec">npm</a>
-        <a href="#compare">Compare</a>
-        <a href="#verify">Verify</a>
       </nav>
     </header>
 
@@ -35,13 +36,25 @@
         <p class="kicker enter" style="--d: 0.05s">Facade Compiler for MCP · v0.2.0</p>
         <h1 class="brand enter" style="--d: 0.12s">facadec</h1>
         <p class="lede enter" style="--d: 0.22s">
-          Agents drown in tool schemas. facadec compiles a fat MCP catalog into three tools:
+          Compile a fat MCP catalog into three tools an agent can afford:
           <span class="mono">search_tools</span>,
           <span class="mono">describe_tool</span>,
           <span class="mono">call_tool</span>.
         </p>
+        <div class="cta enter" style="--d: 0.3s">
+          <a class="cta__primary" href="#playground">Try the compiler</a>
+          <a class="cta__ghost" href="#local">Run locally</a>
+          <a class="cta__ghost" href="https://www.npmjs.com/package/facadec">npm i -g facadec</a>
+        </div>
+      </section>
 
-        <form class="query enter" style="--d: 0.32s" id="compile-form">
+      <section class="playground enter" style="--d: 0.36s" id="playground">
+        <header class="section-head">
+          <h2>Live compile</h2>
+          <p>Type a task. Watch the raw catalog collapse into the three-tool facade.</p>
+        </header>
+
+        <form class="query" id="compile-form">
           <label for="query-input">Task</label>
           <div class="query__line">
             <input
@@ -57,32 +70,25 @@
           <ul class="samples" id="query-samples"></ul>
         </form>
 
-        <div class="ratio enter" style="--d: 0.42s" aria-live="polite">
+        <div class="ratio" aria-live="polite">
           <p class="ratio__num" id="ratio-num">—</p>
-          <p class="ratio__cap" id="ratio-cap">measuring with gpt-tokenizer…</p>
+          <p class="ratio__cap" id="ratio-cap">estimating token surface…</p>
         </div>
-
-        <figure class="demo enter" style="--d: 0.48s">
-          <video src="./demo.mp4" controls autoplay muted loop playsinline preload="metadata"></video>
-          <figcaption>
-            Real MCP onboarding: filesystem + memory + everything → three-tool host surface.
-          </figcaption>
-        </figure>
       </section>
 
-      <section class="listing enter" style="--d: 0.5s" aria-label="Raw versus compiled surface">
+      <section class="listing" aria-label="Raw versus compiled surface">
         <div class="col col--raw">
           <header class="col__head">
             <h2>Raw surface</h2>
-            <p id="raw-stat">42 tools · 2174 tok</p>
+            <p id="raw-stat">—</p>
           </header>
           <ol class="dump" id="raw-list"></ol>
         </div>
         <div class="rule" aria-hidden="true"></div>
         <div class="col col--ir">
           <header class="col__head">
-            <h2>Compiled IR</h2>
-            <p id="compiled-stat">3 tools · 198 tok</p>
+            <h2>Compiled facade</h2>
+            <p id="compiled-stat">—</p>
           </header>
           <ol class="ir" id="compiled-list"></ol>
           <div class="hits">
@@ -92,59 +98,76 @@
         </div>
       </section>
 
-      <section class="prose">
-        <div>
-          <h2>Why</h2>
-          <p>
-            MCP makes tool wiring easy. It also makes tool surfaces fat. Dozens of schemas look fine in a
-            demo and expensive in a real agent loop: more tokens, more sibling confusion, worse
-            selection. facadec treats that as a compiler + runtime problem—shrink the interface the model
-            sees, validate calls, keep upstream tools reachable.
-          </p>
-        </div>
-        <div>
-          <h2>Pipeline</h2>
-          <pre class="pipe">collect → normalize → select → rewrite → dedupe → facade → serve</pre>
-          <p>
-            Default retrieval is hybrid (BM25 + rules/schema). The host always gets the same three
-            meta-tools over MCP stdio—for Cursor and other clients.
-          </p>
-        </div>
+      <section class="demo-block enter" style="--d: 0.42s" id="demo">
+        <header class="section-head">
+          <h2>Real MCP onboarding</h2>
+          <p>filesystem + memory + everything behind one three-tool host surface.</p>
+        </header>
+        <figure class="demo">
+          <video src="./demo.mp4" controls muted playsinline preload="metadata"></video>
+          <figcaption>Collect → search → describe → live call. Host still lists three tools.</figcaption>
+        </figure>
       </section>
 
       <section class="proof" id="compare">
-        <h2>Measured compare</h2>
-        <p>
-          Synthetic <span class="mono">220</span> tools · <span class="mono">12</span> tasks ·
-          <span class="mono">gpt-tokenizer</span>. Full path = exposure + discovery + describe + call.
-        </p>
-        <pre class="code">raw MCP          ~13411 tokens · hit 100%
-lazy loading     ~404 tokens
-facadec rules    ~649 tokens
-facadec hybrid   ~711 tokens
+        <header class="section-head">
+          <h2>Measured compare</h2>
+          <p>
+            Synthetic <span class="mono">220</span> tools · <span class="mono">12</span> tasks ·
+            <span class="mono">gpt-tokenizer</span>. Full path = exposure + discovery + describe + call.
+          </p>
+        </header>
+        <div class="compare-table" role="table" aria-label="Benchmark arms">
+          <div class="compare-table__row compare-table__row--head" role="row">
+            <span role="columnheader">Arm</span>
+            <span role="columnheader">Hit</span>
+            <span role="columnheader">Tokens</span>
+          </div>
+          <div class="compare-table__row" role="row">
+            <span>Raw MCP</span><span>100%</span><span>~13411</span>
+          </div>
+          <div class="compare-table__row" role="row">
+            <span>Lazy loading</span><span>100%</span><span>~404</span>
+          </div>
+          <div class="compare-table__row" role="row">
+            <span>facadec rules</span><span>100%</span><span>~649</span>
+          </div>
+          <div class="compare-table__row compare-table__row--accent" role="row">
+            <span>facadec hybrid</span><span>100%</span><span>~711</span>
+          </div>
+        </div>
+        <pre class="code">npm run benchmark:compare</pre>
+      </section>
 
-npm run benchmark:compare</pre>
+      <section class="get" id="local">
+        <header class="section-head">
+          <h2>Run this page locally</h2>
+          <p>Same playground as GitHub Pages, on your machine.</p>
+        </header>
+        <pre class="code">git clone https://github.com/L00PLeGeNd/facadec.git
+cd facadec
+npm install
+npm run web:dev</pre>
+        <p class="local-note">
+          Opens <span class="mono">http://127.0.0.1:5173/</span>.
+          Production preview: <span class="mono">npm run web:build && npm run web:preview</span>.
+        </p>
       </section>
 
       <section class="proof" id="verify">
-        <h2>Verify in Cursor</h2>
-        <p>
-          <span class="mono">npm i -g facadec</span>, wire
-          <span class="mono">examples/mcp.cursor.npm.json</span> or the real multi-server template, then
-          run <span class="mono">npm run verify:cursor</span>. Host surface stays three tools.
-        </p>
+        <header class="section-head">
+          <h2>Wire into Cursor</h2>
+          <p>
+            <span class="mono">npm i -g facadec</span>, use
+            <span class="mono">examples/mcp.cursor.npm.json</span> or the real multi-server template, then
+            <span class="mono">npm run verify:cursor</span>.
+          </p>
+        </header>
         <pre class="code">tools/list: call_tool, describe_tool, search_tools
-search_tools: hit filesystem…
-describe_tool: schema ok
-call_tool: live/mock dispatch ok
-Cursor-equivalent MCP handshake: PASS</pre>
-      </section>
-
-      <section class="get">
-        <h2>Get it</h2>
-        <pre class="code">npm i -g facadec
-facadec serve --config examples/config.real.mcp.json --live
-npm run benchmark:compare</pre>
+search_tools → filesystem…
+describe_tool → schema ok
+call_tool → live dispatch
+PASS</pre>
         <p>
           <a href="https://www.npmjs.com/package/facadec">npm</a>
           ·
@@ -152,7 +175,7 @@ npm run benchmark:compare</pre>
           ·
           <a href="https://github.com/L00PLeGeNd/facadec/blob/master/FEEDBACK.md">Tester feedback</a>
           ·
-          <a href="https://github.com/L00PLeGeNd/facadec/issues">Ask to test</a>
+          <a href="https://github.com/L00PLeGeNd/facadec/issues/1">Ask to test</a>
         </p>
       </section>
     </main>
@@ -162,6 +185,6 @@ npm run benchmark:compare</pre>
       <span>MIT</span>
     </footer>
 
-    <script type="module" src="/main.ts"></script>
+    <script type="module" src="./main.ts"></script>
   </body>
 </html>
