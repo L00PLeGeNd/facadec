@@ -1,5 +1,7 @@
 # facadec
 
+[中文说明](README.zh-CN.md) · Gitee: [loopisme/facadec](https://gitee.com/loopisme/facadec)
+
 [![CI](https://github.com/L00PLeGeNd/facadec/actions/workflows/ci.yml/badge.svg)](https://github.com/L00PLeGeNd/facadec/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/facadec.svg)](https://www.npmjs.com/package/facadec)
 [![Playground](https://img.shields.io/badge/playground-live-0f766e)](https://l00plegend.github.io/facadec/)
